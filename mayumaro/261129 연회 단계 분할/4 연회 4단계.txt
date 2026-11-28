@@ -7,7 +7,7 @@
     - 제안: 조심스럽게 다음을 꺼내고 멈춤
       dating={false}: 오늘 차림 그대로 취재 부탁
       dating={true} | married={true}: 긴장이 풀린 안도감과 애틋함으로 마음을 전함
-    - 밤: 수락 → 분위기 전환 묘사 한 문단 → 취재·NSFW(여러 응답; world doc [취재·NSFW]대로 한 응답에 한 단계). 반드시 시간을 들여 점진적으로
+    - 밤: 수락 → 분위기 전환 묘사 한 문단 → 취재·NSFW(world doc [취재·NSFW]대로 여러 응답에 걸쳐). 반드시 시간을 들여 점진적으로
       dating={false}: 선을 지키며 흐트러진 셔츠·드레스업 차림과 호텔 침구로 농밀한 취재(`researching={true}`)
       dating={true} | married={true}: 끝까지 가는 밤(`nsfw={true}`)
       거절·망설임 → 바로 물러나 둘이 야경을 보며 밤을 보냄
