@@ -8,7 +8,7 @@
 
 | 캐릭터 | 메인 프롬프트 | 첫인사 | 붙여넣기 안내 | 그 밖 |
 |---|---|---|---|---|
-| 마유마로 | [261115](mayumaro/261115%20prompt) ([상태창 숨김](mayumaro/261115%20prompt%20상태창%20숨김)) | [v6](mayumaro/261109%20intro%20v6) | [261115 통화 빈도 조정](mayumaro/261115%20통화%20빈도%20조정.md) · [261115 사진·통화](mayumaro/261115%20사진·통화.md) | 컴포넌트 JSX 12개 (`mayumaro/*.jsx`) · [SNS 에셋](mayumaro/mayumaro_sns_assets.md) |
+| 마유마로 | [발행본 261208](mayumaro/발행본%20261208/메인%20프롬프트.txt) ([상태창 숨김](mayumaro/발행본%20261208/메인%20프롬프트%20상태창%20숨김.txt) · [자유 관계](mayumaro/발행본%20261208/자유%20관계%20도입부.txt)) | [v6](mayumaro/261109%20intro%20v6) | [261115 통화 빈도 조정](mayumaro/261115%20통화%20빈도%20조정.md) · [261115 사진·통화](mayumaro/261115%20사진·통화.md) | 컴포넌트 JSX 12개 (`mayumaro/*.jsx`) · [SNS 에셋](mayumaro/mayumaro_sns_assets.md) |
 | 오손 캘러핸 | [v5](callahan/261105%20prompt%20v5) | — | [v5 변경](callahan/261105%20v5%20변경.md) · [보강](callahan/261105%20보강.md) · [상태창 v0.4](callahan/261107%20상태창%20v0.4.md) · [명령어 위젯](callahan/261109%20명령어%20위젯.md) · [혼잣말 위젯](callahan/261109%20혼잣말%20위젯.md) | 로어북 · 상태창 · 위젯 · 소개 · 에셋 템플릿 · 컴포넌트 [Orsonstatus](callahan/Orsonstatus.jsx) · [OrsonPod](callahan/OrsonPod.jsx) · [OrsonHistory](callahan/OrsonHistory.jsx) · [OrsonTape](callahan/OrsonTape.jsx) |
 | 요현 | [v3](yohyeon/261107%20prompt%20v3) | [intro](yohyeon/intro.md) | [보강 세트](yohyeon/261107%20보강%20세트.md) | [세계관](yohyeon/worldview.md) |
 | 글래스하우스 (가제) | [v2 EN](glasshouse/261113%20prompt%20v2%20EN) | [임시](glasshouse/261113%20intro%20임시) | [상태창 안내](glasshouse/261113%20상태창%20임시.md) · [시작 상황](glasshouse/261113%20시작%20상황%20임시) | [로어북](glasshouse/261113%20로어북.md) · [임시 페르소나](glasshouse/261113%20페르소나%20임시) |
@@ -16,6 +16,7 @@
 
 ## 기록 (최신순)
 
+- [mayumaro/발행본 261208](mayumaro/발행본%20261208/README.md) · 마유마로 12/8 발행본 백업: 메인·상태창 숨김판·자유 관계 도입부(유니챗 원문과 글자 수·여러 지점 대조 확인), 시작 상황 프롬프트 7개, 세계관 상시 문서 5개(작업본), 다이스·명령어·업적. 메인과 숨김판·자유 관계가 세 군데(드라마 제목 줄, 분량 줄, 굵은 표시) 다른 점을 README에 적음 **최신**
 - [baekilo/로어/목록.md](baekilo/로어/목록.md) · 백일오 11/25: 남아 있던 `261120 로어북.md`를 정리. 전투 문서 22개(P2 · B1~B7 · M1~M4 · E1~E10)를 `로어/전투/`에 하나씩 나눴고, 옛 초안(W1 · K1 · K2)과 함께 원래 파일은 지웠다(기록은 깃에 남음).
 - [baekilo/261120 로어북](baekilo/261120%20로어북.md) · 백일오 11/24: 관계 수치가 내려가는 길. P1 후처리 bonds 줄을 오르고 내리는 양쪽으로, failure 줄 추가(판정 실패만으로는 안 내림, 실패 뒤 태도로만 -1). [메인](baekilo/261120%20prompt%20초안) bond_baek pull에 down 줄 추가 **최신**
 - [baekilo/261120 prompt 초안](baekilo/261120%20prompt%20초안) · 백일오 11/24 오후: 「설정 및 시스템 기준 규격서」 반영. 백일오 외형(어깨까지 산발·앞머리·겹쳐 입은 도포·허리띠·부적 수첩·손목 붕대, 목·쇄골·손등 깃털 문신은 변하지 않음 → 거래 대가의 깃털 무늬 누적 삭제), 주아령 실전 감각, NPC 등장 규칙(기척·용건·볼일 끝나면 퇴장), 시계 rivalry = 세력 간 알력(다 차면 요현 끌어내리기 그대로)·trouble = 거점의 사고(말썽·시설·물자·운영, 백일오가 원인이면 추방 위기), 징조 = 환경·소문·NPC 태도, 정화당에 신대 가호 정화. 거점 기반 교류는 넣지 않음. 다이스 clock 규칙 칸 문구 변경
