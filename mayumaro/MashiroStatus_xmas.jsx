@@ -468,7 +468,7 @@ function MashiroStatus(props = {}) {
                     {MS_CMDS.filter((c) => c.tab === cmdTab).map((c) => (
                       <button key={c.cmd} type="button" className={"ms-cmd" + (cmdSel === c.cmd ? (c.info ? " info" : " sel") : "") + (c.warn ? " warn" : "")}
                         onClick={() => (cmdSel === c.cmd ? (c.info ? null : send(c)) : (setCmdSel(c.cmd), setCmdSent(null)))}>
-                        <b className="ms-dot">{c.label || c.cmd}{c.dice ? <i>🎲</i> : null}</b>
+                        <b>{c.label || c.cmd}{c.dice ? <i>🎲</i> : null}</b>
                         <small>{cmdSel === c.cmd && !c.info ? "한 번 더 누르면 보내요 ▶" : c.name}</small>
                       </button>
                     ))}
@@ -828,7 +828,7 @@ const MS_CSS = `
 .ms-ctab.on{${MS_F.cyan}color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.35)}
 .ms-cgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:8px;max-height:236px;overflow-y:auto}
 .ms-cmd{${MS_F.white}padding:3px 7px 4px;text-align:left;line-height:1.25;background:none;min-width:0}
-.ms-cmd b{display:flex;align-items:center;gap:4px;font-size:14px;font-weight:400;white-space:nowrap}
+.ms-cmd b{display:flex;align-items:center;gap:4px;font-size:13.5px;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
 .ms-cmd b i{font-style:normal;font-size:10px}
 .ms-cmd small{display:block;font-size:10.5px;color:#7a6f63;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ms-cmd.warn b{color:#c62828}
@@ -836,7 +836,7 @@ const MS_CSS = `
 .ms-cmd.sel small{color:#c62828;font-weight:900}
 @keyframes ms-pulse-s{0%,100%{transform:none}50%{transform:translateY(-1px)}}
 .ms-chelp{margin:0 8px 8px;${MS_F.paper}padding:6px 10px;font-size:12px;line-height:1.55;min-height:58px;word-break:keep-all}
-.ms-chelp b{font-family:"DotGothic16",monospace;font-weight:400;font-size:13px;margin-right:4px}
+.ms-chelp b{font-weight:900;font-size:12.5px;margin-right:4px}
 .ms-chelp .ms-cwarn{color:#c62828}
 .ms-chelp.done{color:#1f7a4a;font-weight:900}
 .ms-chint{color:#8a7f72}
