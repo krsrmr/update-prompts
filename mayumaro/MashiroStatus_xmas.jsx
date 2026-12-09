@@ -817,7 +817,7 @@ const MS_CSS = `
 @keyframes ms-tw-s{50%{background-image:${msSnowCap(1)}}}
 .ms-win,.ms-cbar{position:relative} .ms-win{overflow:visible} .ms-pages{overflow:hidden}
 .ms-ntag span{position:relative}
-.ms-ntag span:before{content:"";position:absolute;left:-13px;top:-17px;width:33px;height:25px;background:${MS_HAT} 0 0/33px 25px no-repeat;transform:rotate(-14deg)}
+.ms-ntag span:before{content:"";position:absolute;left:-13px;top:-21px;width:33px;height:25px;background:${MS_HAT} 0 0/33px 25px no-repeat;transform:rotate(-14deg)}
 .ms-hbtn{${MS_F.orange}padding:0;background:none}
 .ms-fb{position:relative;padding-left:34px}
 .ms-fb:before{content:"";position:absolute;left:12px;top:0;bottom:0;width:8px;background:${MS_X.gold};box-shadow:inset 2px 0 0 #fff3c4,inset -2px 0 0 #c9a23a}
