@@ -228,7 +228,7 @@ function MashiroStatus(props = {}) {
   const person = (face, name, kao, st, out) => (
     <div className="ms-p">
       <span className="ms-face">{face}</span>
-      <div className="ms-nm">{name}<MsMarquee className="ms-kao" lang="ja" text={String(kao)} /></div>
+      <div className="ms-nm">{name}<MsMarquee className="ms-kao" text={String(kao)} /></div>
       <span className="ms-tags">
         <span className="ms-tg"><i style={{ background: "#f07aa0" }}>상태</i><MsMarquee text={st} /></span>
         <span className="ms-tg"><i style={{ background: "#5ca9e0" }}>복장</i><MsMarquee text={out} /></span>
@@ -482,7 +482,7 @@ function MashiroStatus(props = {}) {
 
 /* 카오모지 글꼴: 기기의 기본 라틴 글꼴(아이폰 SF, 안드로이드 Roboto, 윈도우 Segoe UI)을 먼저 쓴다.
    결합 기호(͡ ͜ ̀ ́)와 그 밑 글자가 한 글꼴에서 함께 그려져야 위치가 맞기 때문. 가나·한자는 뒤의 일본어 글꼴로 넘어간다. */
-const MS_KAO_FONT = '-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI",Meiryo,"Noto Sans JP","Noto Sans CJK JP",sans-serif';
+const MS_KAO_FONT = 'Arial,"Helvetica Neue","Hiragino Sans","Hiragino Kaku Gothic ProN","Apple SD Gothic Neo","Segoe UI",Roboto,"Yu Gothic UI",Meiryo,"Noto Sans JP","Noto Sans CJK JP",sans-serif';
 const MS_INK = "#2b2420";
 const MS_C = { ink: MS_INK, red: "#e0442e", blue: "#2f80a8" };
 const MS_IMG = "https://mayumaro.vercel.app/img/status/";
@@ -636,7 +636,7 @@ const MS_CSS = `
 .ms-p{display:grid;grid-template-columns:40px minmax(0,1fr);gap:4px 8px;align-items:center;padding:5px 8px}
 .ms-p + .ms-p{border-left:2px solid #bfe7f2}
 .ms-nm{font-weight:900;font-size:14px;line-height:1.25;min-width:0}
-.ms-kao{display:block;font-size:13px;color:#d9688e;font-weight:500;line-height:1.3;font-family:${MS_KAO_FONT}}
+.ms-kao{display:block;font-size:13px;color:#d9688e;font-weight:400;line-height:1.3;letter-spacing:0;font-family:${MS_KAO_FONT}}
 .ms-tags{grid-column:1/-1;display:flex;flex-direction:column;gap:3px;min-width:0}
 .ms-tg{display:flex;align-items:center;gap:5px;font-size:11px;line-height:1.35;color:#5a5048;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ms-tg i{font-style:normal;font-size:9px;font-weight:900;color:#fff;border-radius:3px;padding:0 3px;flex:none}
@@ -661,7 +661,7 @@ const MS_CSS = `
 .ms-tail{position:absolute;left:50%;bottom:-8px;margin-left:-5px}
 .ms-ntag{position:absolute;z-index:2;display:flex;justify-content:center}
 .ms-ntag span{${MS_F.navy}padding:0 8px;color:#fff;font-size:12.5px;font-weight:900;white-space:nowrap;line-height:1.5}
-.ms-nkao{font-style:normal;font-weight:500;font-family:${MS_KAO_FONT}}
+.ms-nkao{font-style:normal;font-weight:400;letter-spacing:0;font-family:${MS_KAO_FONT}}
 .ms-tray{position:absolute;left:6px;right:6px;bottom:6px;z-index:3;${MS_F.orange}padding:4px;background:${MS_CHECK};background-clip:padding-box}
 .ms-tray-in{background:${MS_CHECK};padding:9px;display:grid;gap:8px;position:relative;align-items:stretch}
 .ms-fl{position:absolute}
