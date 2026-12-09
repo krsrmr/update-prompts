@@ -235,8 +235,8 @@ function MashiroStatus(props = {}) {
       <span className="ms-face">{face}</span>
       <div className="ms-nm">{name}<MsMarquee className="ms-kao" text={String(kao)} /></div>
       <span className="ms-tags">
-        <span className="ms-tg"><i style={{ background: "#d8343a" }}>상태</i><MsMarquee text={st} /></span>
-        <span className="ms-tg"><i style={{ background: "#1f7a4a" }}>복장</i><MsMarquee text={out} /></span>
+        <span className="ms-tg"><i style={{ background: "#c25b5b" }}>상태</i><MsMarquee text={st} /></span>
+        <span className="ms-tg"><i style={{ background: "#3f7a5c" }}>복장</i><MsMarquee text={out} /></span>
       </span>
     </div>
   );
@@ -510,7 +510,7 @@ function MashiroStatus(props = {}) {
 
   return (
     <div ref={rootRef} style={{ width: "100%" }}>
-    <div className="ms-root" style={wide ? { width: 720, margin: "12px auto", zoom: zoom } : { width: "100%", maxWidth: 420, margin: "12px auto" }}>
+    <div className="ms-root" style={wide ? { width: 720, margin: "24px auto 12px", zoom: zoom } : { width: "100%", maxWidth: 420, margin: "24px auto 12px" }}>
       <style>{MS_CSS}</style>
       {open ? (
         <>
@@ -536,7 +536,7 @@ function MashiroStatus(props = {}) {
    결합 기호(͡ ͜ ̀ ́)와 그 밑 글자가 한 글꼴에서 함께 그려져야 위치가 맞기 때문. 가나·한자는 뒤의 일본어 글꼴로 넘어간다. */
 const MS_KAO_FONT = 'Arial,"Helvetica Neue","Hiragino Sans","Hiragino Kaku Gothic ProN","Apple SD Gothic Neo","Segoe UI",Roboto,"Yu Gothic UI",Meiryo,"Noto Sans JP","Noto Sans CJK JP",sans-serif';
 const MS_INK = "#2b2420";
-const MS_C = { ink: MS_INK, red: "#e0442e", blue: "#1f7a4a" };
+const MS_C = { ink: MS_INK, red: "#e0442e", blue: "#3f7a5c" };
 const MS_IMG = "https://mayumaro.vercel.app/img/status/";
 /* 움직임 크기: 작화 통통 높이(px), 고민 흔들림 폭(px, 머리끝이 좌우로 움직이는 거리), 이름표를 스프라이트 위로 겹치는 비율 */
 const MS_HOP_PX = 5;
@@ -617,21 +617,21 @@ const MS_F = {
   cream: msFrame("#fbf7ec", "#ffffff", "#e7dcc4"),
   white: msFrame("#ffffff", "#ffffff", "#dfe7ee"),
   paper: msFrame("#f6ecd3", "#fffaf0", "#dccba3"),
-  cyan: msFrame("#2f8f5b", "#9be0b3", "#1b5c3a"),
-  orange: msFrame("#d8343a", "#ff9a9a", "#8e1f24"),
-  pink: msFrame("#2f8f5b", "#9be0b3", "#1b5c3a"),
-  navy: msFrame("#1f6b45", "#5fb585", "#123f28"),
+  cyan: msFrame("#4f8a68", "#b2d4bf", "#2f5c45"),
+  orange: msFrame("#c25b5b", "#e9a9a6", "#8a3c3e"),
+  pink: msFrame("#4f8a68", "#b2d4bf", "#2f5c45"),
+  navy: msFrame("#3f6f57", "#86ad98", "#264535"),
   red: msFrame("#ef5a45", "#ffb0a3", "#b8321f"),
-  yellow: msFrame("#f2c14e", "#fff3c4", "#c9a23a"),
+  yellow: msFrame("#e3c06a", "#faf0cf", "#b8994e"),
   dark: msFrame("#3b3331", "#6b5e58", "#221c1a")
 };
 
-const MS_CHECK = "repeating-linear-gradient(45deg,#f2c4c4 0 5px,#fff7ef 5px 10px)";
+const MS_CHECK = "repeating-linear-gradient(45deg,#ecd5d1 0 5px,#fbf6ef 5px 10px)";
 const MS_RAIN = `url("data:image/svg+xml,${encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' width='40' height='40'><path d='M8 2 L6 11 M29 21 L27 30' stroke='#5d6f9a' stroke-width='1.2' stroke-linecap='round'/></svg>")}")`;
 const MS_SNOW = `url("data:image/svg+xml,${encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' width='40' height='40'><rect x='7' y='5' width='3' height='3' fill='#ffffff'/><rect x='27' y='25' width='2' height='2' fill='#ffffff'/></svg>")}")`;
 
 /* ── 크리스마스 장식: 도트 그림을 코드로 그려 CSS 배경으로 쓴다 ── */
-const MS_X = { pine: "#2f8f5b", pine2: "#1b5c3a", pinehi: "#7fd19f", bulbs: ["#e23b3b", "#f7c843", "#4fb3f0"], gold: "#f2c14e", red: "#d8343a" };
+const MS_X = { pine: "#4f8a68", pine2: "#2f5c45", pinehi: "#a3c9b0", bulbs: ["#d06a64", "#e8c56a", "#86b8d6"], gold: "#e3c06a", red: "#c25b5b" };
 function msSvgUri(w, h, rects) {
   const body = rects.map((r) => `<rect x='${r[0]}' y='${r[1]}' width='${r[2]}' height='${r[3]}' fill='${r[4]}'/>`).join("");
   return `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='${w}' height='${h}' viewBox='0 0 ${w} ${h}' shape-rendering='crispEdges'>${body}</svg>`)}")`;
@@ -651,7 +651,7 @@ function msGarland(shift) {
   }
   [6, 18, 30].forEach((bx, i) => {
     const y = 6 + Math.round(3.5 * Math.sin((Math.PI * bx) / W)), c = MS_X.bulbs[(i + shift) % 3];
-    r.push([bx - 1, y, 3, 1, "#c9a23a"], [bx - 1, y + 1, 3, 3, c], [bx, y + 4, 1, 1, c], [bx - 1, y + 1, 1, 1, "#fff"],
+    r.push([bx - 1, y, 3, 1, "#b8994e"], [bx - 1, y + 1, 3, 3, c], [bx, y + 4, 1, 1, c], [bx - 1, y + 1, 1, 1, "#fff"],
       [bx - 2, y + 1, 1, 3, MS_INK], [bx + 2, y + 1, 1, 3, MS_INK], [bx - 1, y + 4, 1, 1, MS_INK], [bx + 1, y + 4, 1, 1, MS_INK], [bx, y + 5, 1, 1, MS_INK]);
   });
   return msSvgUri(W, 15, r);
@@ -708,31 +708,31 @@ const MS_CSS = `
 .ms-toprow>*,.ms-toprow-sp>*{pointer-events:auto}
 .ms-duo-sp{position:absolute;left:8px;right:8px;top:94px;z-index:3;animation:ms-drop .45s .05s ease-out both}
 .ms-win{${MS_F.cream}padding:0;overflow:hidden}
-.ms-tbar{position:relative;margin:-2px -2px 0;padding:4px 30px;text-align:center;font-size:14px;font-weight:900;background:linear-gradient(#c4efd4 0 18%,#7dd4a1 18% 52%,#45ab72 52% 100%);border-bottom:3px solid #d8343a;box-shadow:0 2px 0 #fff}
+.ms-tbar{position:relative;margin:-2px -2px 0;padding:4px 30px;text-align:center;font-size:14px;font-weight:900;background:linear-gradient(#d6ebde 0 18%,#a3cdb4 18% 52%,#75a88b 52% 100%);border-bottom:3px solid #c25b5b;box-shadow:0 2px 0 #fff}
 .ms-arr{position:absolute;top:50%;width:26px;height:26px;padding:0;border:0;background:none;display:grid;place-items:center;animation:ms-nudge 1.2s ease-in-out infinite}
 .ms-arr.ms-l{left:2px;transform:translateY(-50%) rotate(90deg)} .ms-arr.ms-r{right:2px;transform:translateY(-50%) rotate(-90deg)}
 .ms-arr:hover{animation:none;opacity:1} .ms-arr:active svg{transform:translateY(2px)}
 .ms-dots{display:inline-flex;gap:3px;margin-left:7px;vertical-align:middle;position:relative;top:-1px}
 .ms-dots i{width:7px;height:7px;border:1.5px solid ${MS_INK};background:#fff}
-.ms-dots i.on{background:#d8343a}
+.ms-dots i.on{background:#c25b5b}
 .ms-rows{margin:6px;${MS_F.white}padding:0}
 .ms-pages{position:relative}
-.ms-sum{position:absolute;inset:0;overflow-y:auto;padding:4px 10px 0;background:repeating-linear-gradient(#fff 0 21px,#f5d6d6 21px 22px) 0 4px;background-attachment:local}
+.ms-sum{position:absolute;inset:0;overflow-y:auto;padding:4px 10px 0;background:repeating-linear-gradient(#fff 0 21px,#f1dddb 21px 22px) 0 4px;background-attachment:local}
 .ms-sum p{margin:0;font-size:13px;line-height:22px;word-break:keep-all;overflow-wrap:anywhere}
 .ms-in-l{animation:ms-slide-l .25s ease-out both} .ms-in-r{animation:ms-slide-r .25s ease-out both}
 .ms-duo{display:grid;grid-template-columns:1fr 1fr}
 .ms-p{display:grid;grid-template-columns:40px minmax(0,1fr);gap:4px 8px;align-items:center;padding:5px 8px}
-.ms-p + .ms-p{border-left:2px solid #cfe9d9}
+.ms-p + .ms-p{border-left:2px solid #d8e8de}
 .ms-nm{font-weight:900;font-size:14px;line-height:1.25;min-width:0}
-.ms-kao{display:block;font-size:13px;color:#c0394a;font-weight:400;line-height:1.3;letter-spacing:0;font-family:${MS_KAO_FONT}}
+.ms-kao{display:block;font-size:13px;color:#b05a60;font-weight:400;line-height:1.3;letter-spacing:0;font-family:${MS_KAO_FONT}}
 .ms-tags{grid-column:1/-1;display:flex;flex-direction:column;gap:3px;min-width:0}
 .ms-tg{display:flex;align-items:center;gap:5px;font-size:11px;line-height:1.35;color:#5a5048;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ms-tg i{font-style:normal;font-size:9px;font-weight:900;color:#fff;border-radius:3px;padding:0 3px;flex:none}
 .ms-face{width:40px;height:40px;display:grid;place-items:center;background:#fff4e2;border:2px solid ${MS_INK};border-radius:4px;box-shadow:inset 2px 2px 0 #fff}
-.ms-you{font-size:12px;color:#c0394a}
+.ms-you{font-size:12px;color:#b05a60}
 .ms-icons{position:absolute;left:10px;z-index:2;display:flex;flex-direction:column;animation:ms-pop .4s .15s ease-out both}
-.ms-ib{position:relative;width:38px;height:38px;display:grid;place-items:center;padding:0;background:linear-gradient(#ff9a9a,#d8343a);border:2px solid ${MS_INK};border-radius:8px;box-shadow:0 3px 0 #8e1f24}
-.ms-ib:active{transform:translateY(2px);box-shadow:0 1px 0 #8e1f24}
+.ms-ib{position:relative;width:38px;height:38px;display:grid;place-items:center;padding:0;background:linear-gradient(#e9a9a6,#c25b5b);border:2px solid ${MS_INK};border-radius:8px;box-shadow:0 3px 0 #8a3c3e}
+.ms-ib:active{transform:translateY(2px);box-shadow:0 1px 0 #8a3c3e}
 .ms-ib small{position:absolute;bottom:-15px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:9.5px;font-weight:900;color:#fff;text-shadow:0 0 2px ${MS_INK},0 0 2px ${MS_INK}}
 .ms-badge{position:absolute;top:-5px;right:-5px;width:15px;height:15px;border-radius:50%;background:#e0442e;border:2px solid ${MS_INK};color:#fff;font-size:9px;display:grid;place-items:center;line-height:1;animation:ms-pulse 1.6s ease-in-out infinite}
 .ms-sprite{position:absolute;padding:0;border:0;background:none;z-index:1;transform-origin:50% 100%}
@@ -744,7 +744,7 @@ const MS_CSS = `
 .ms-eff-draw{animation:ms-blink .6s steps(1) infinite}
 .ms-eff-sleep{animation:ms-zz 2.4s ease-in-out infinite}
 .ms-pop{position:absolute;z-index:2;${MS_F.white}padding:0 6px;text-align:center;font-size:12px;font-weight:900;line-height:1.25;white-space:nowrap}
-.ms-pop b{color:#1f7a4a;font-size:13px}
+.ms-pop b{color:#3f7a5c;font-size:13px}
 .ms-bob{animation:ms-bob 1.6s ease-in-out infinite}
 .ms-tail{position:absolute;left:50%;bottom:-8px;margin-left:-5px}
 .ms-ntag{position:absolute;z-index:2;display:flex;justify-content:center}
@@ -764,7 +764,7 @@ const MS_CSS = `
 .ms-work{${MS_F.white}padding:3px 8px 5px;min-width:0}
 .ms-hd{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:900;margin-bottom:3px}
 .ms-gauge{position:relative;height:16px;border:2px solid ${MS_INK};background:#fff;box-shadow:inset 0 -2px 0 #dfe7ee;overflow:hidden}
-.ms-gauge i{position:absolute;left:0;top:0;bottom:0;background:repeating-linear-gradient(135deg,#d8343a 0 5px,#ffffff 5px 10px);animation:ms-fill 1s .3s ease-out both}
+.ms-gauge i{position:absolute;left:0;top:0;bottom:0;background:repeating-linear-gradient(135deg,#c25b5b 0 5px,#ffffff 5px 10px);animation:ms-fill 1s .3s ease-out both}
 .ms-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;margin-top:4px}
 .ms-dim{position:absolute;inset:0;z-index:10;background:rgba(20,24,36,.5);display:grid;place-items:center;padding:16px;animation:ms-fade .2s ease-out both}
 .ms-popwin{width:100%;max-width:340px;animation:ms-pop .28s cubic-bezier(.2,1.4,.4,1) both}
@@ -775,7 +775,7 @@ const MS_CSS = `
 .ms-x-done{color:#b8ad9c;text-decoration:line-through}
 .ms-memo{position:relative;margin:10px;background:#fff3a6;border:2px solid ${MS_INK};border-radius:4px;padding:10px 12px;font-size:13px;line-height:1.6;transform:rotate(-.6deg);box-shadow:3px 3px 0 rgba(0,0,0,.15)}
 .ms-sec-h,.ms-sec-r{display:grid;grid-template-columns:1fr 84px;align-items:center;padding:4px 10px}
-.ms-sec-h{background:#eaf7ef;color:#1f7a4a;font-weight:900;font-size:12px;border-bottom:2px solid #cfe9d9}
+.ms-sec-h{background:#eef5f0;color:#3f7a5c;font-weight:900;font-size:12px;border-bottom:2px solid #d8e8de}
 .ms-ph{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:900}
 .ms-ph b,.ms-hv b{font-size:18px;font-weight:400;color:#ffe27a}
 .ms-hv{display:flex;align-items:center;gap:3px;font-size:13px;font-weight:900}
@@ -820,7 +820,7 @@ const MS_CSS = `
 .ms-ntag span:before{content:"";position:absolute;left:-13px;top:-21px;width:33px;height:25px;background:${MS_HAT} 0 0/33px 25px no-repeat;transform:rotate(-14deg)}
 .ms-hbtn{${MS_F.orange}padding:0;background:none}
 .ms-fb{position:relative;padding-left:34px}
-.ms-fb:before{content:"";position:absolute;left:12px;top:0;bottom:0;width:8px;background:${MS_X.gold};box-shadow:inset 2px 0 0 #fff3c4,inset -2px 0 0 #c9a23a}
+.ms-fb:before{content:"";position:absolute;left:12px;top:0;bottom:0;width:8px;background:${MS_X.gold};box-shadow:inset 2px 0 0 #faf0cf,inset -2px 0 0 #b8994e}
 .ms-fb:after{content:"";position:absolute;left:2px;top:-13px;width:27px;height:21px;background:${MS_BOW} 0 0/27px 21px no-repeat}
 .ms-fb>*{position:relative;z-index:1}
 .ms-ctabs{display:flex;gap:4px;margin:8px 8px 0}
@@ -831,17 +831,17 @@ const MS_CSS = `
 .ms-cmd b{display:flex;align-items:center;gap:4px;font-size:13.5px;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
 .ms-cmd b i{font-style:normal;font-size:10px}
 .ms-cmd small{display:block;font-size:10.5px;color:#7a6f63;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ms-cmd.warn b{color:#c62828}
+.ms-cmd.warn b{color:#b04a4a}
 .ms-cmd.sel{${MS_F.yellow}animation:ms-pulse-s 1s ease-in-out infinite}
-.ms-cmd.sel small{color:#c62828;font-weight:900}
+.ms-cmd.sel small{color:#b04a4a;font-weight:900}
 @keyframes ms-pulse-s{0%,100%{transform:none}50%{transform:translateY(-1px)}}
 .ms-chelp{margin:0 8px 8px;${MS_F.paper}padding:6px 10px;font-size:12px;line-height:1.55;min-height:58px;word-break:keep-all}
 .ms-chelp b{font-weight:900;font-size:12.5px;margin-right:4px}
-.ms-chelp .ms-cwarn{color:#c62828}
-.ms-chelp.done{color:#1f7a4a;font-weight:900}
+.ms-chelp .ms-cwarn{color:#b04a4a}
+.ms-chelp.done{color:#3f7a5c;font-weight:900}
 .ms-chint{color:#8a7f72}
 .ms-cmd.info{${MS_F.paper}}
-.ms-cwarnbox{margin:0 8px 6px;padding:5px 8px;border:2px dashed #c62828;border-radius:4px;background:#fff1ef;color:#a3201f;font-size:11px;font-weight:700;line-height:1.5;word-break:keep-all}
+.ms-cwarnbox{margin:0 8px 6px;padding:5px 8px;border:2px dashed #b04a4a;border-radius:4px;background:#fbf1ef;color:#9a4040;font-size:11px;font-weight:700;line-height:1.5;word-break:keep-all}
 .ms-cnote{margin:0 10px 8px;font-size:10.5px;color:#8a7f72;line-height:1.4}
 @media (prefers-reduced-motion: reduce){.ms-root *{animation:none!important}}
 `;
@@ -882,10 +882,10 @@ const MS_ICON = {
   arrow: [[0,0,10,1,MS_INK],[0,1,1,1,MS_INK],[9,1,1,1,MS_INK],[1,1,8,1,"#fff6c2"],[1,2,1,1,MS_INK],[8,2,1,1,MS_INK],[2,2,6,1,"#f7c843"],[2,3,1,1,MS_INK],[7,3,1,1,MS_INK],[3,3,4,1,"#f7c843"],[3,4,1,1,MS_INK],[6,4,1,1,MS_INK],[4,4,2,1,"#f7c843"],[4,5,2,1,MS_INK]],
   tail: [[0,0,10,1,"#ffffff"],[1,1,8,1,"#ffffff"],[2,2,6,1,"#ffffff"],[3,3,4,1,"#ffffff"],[4,4,2,1,"#ffffff"],[0,0,1,2,MS_INK],[9,0,1,2,MS_INK],[1,2,1,1,MS_INK],[8,2,1,1,MS_INK],[2,3,1,1,MS_INK],[7,3,1,1,MS_INK],[3,4,1,1,MS_INK],[6,4,1,1,MS_INK],[4,5,2,1,MS_INK]],
   clock: [[3,0,6,1,MS_INK],[1,1,2,1,MS_INK],[9,1,2,1,MS_INK],[0,3,1,6,MS_INK],[11,3,1,6,MS_INK],[1,9,2,1,MS_INK],[9,9,2,1,MS_INK],[3,11,6,1,MS_INK],[1,2,1,1,MS_INK],[10,2,1,1,MS_INK],[1,10,1,1,MS_INK],[10,10,1,1,MS_INK],[3,1,6,1,"#ffd0de"],[2,2,8,8,"#ffffff"],[1,3,10,6,"#ffffff"],[3,10,6,1,"#ffd0de"],[6,3,1,3,MS_INK],[6,6,3,1,MS_INK]],
-  face: [[3,0,9,1,"#d8343a"],[2,1,11,2,"#d8343a"],[12,0,3,3,"#ffffff"],[1,3,14,1,"#ffffff"],[1,3,14,10,"#8a8f99"],[3,5,10,8,"#f1d2c0"],[3,5,10,3,"#2b2b33"],[4,10,2,1,"#e7a9a0"],[10,10,2,1,"#e7a9a0"],[7,11,2,1,"#b0675a"],[1,13,14,3,"#8a8f99"]],
+  face: [[3,0,9,1,"#c25b5b"],[2,1,11,2,"#c25b5b"],[12,0,3,3,"#ffffff"],[1,3,14,1,"#ffffff"],[1,3,14,10,"#8a8f99"],[3,5,10,8,"#f1d2c0"],[3,5,10,3,"#2b2b33"],[4,10,2,1,"#e7a9a0"],[10,10,2,1,"#e7a9a0"],[7,11,2,1,"#b0675a"],[1,13,14,3,"#8a8f99"]],
   heart: [[2,0,2,1,MS_INK],[6,0,2,1,MS_INK],[1,1,1,1,MS_INK],[4,1,2,1,MS_INK],[8,1,1,1,MS_INK],[0,2,1,3,MS_INK],[9,2,1,3,MS_INK],[1,5,1,1,MS_INK],[8,5,1,1,MS_INK],[2,6,1,1,MS_INK],[7,6,1,1,MS_INK],[3,7,1,1,MS_INK],[6,7,1,1,MS_INK],[4,8,2,1,MS_INK],[2,1,2,1,"#f07aa0"],[6,1,2,1,"#f07aa0"],[1,2,8,3,"#f07aa0"],[2,5,6,1,"#f07aa0"],[3,6,4,1,"#f07aa0"],[4,7,2,1,"#f07aa0"],[2,2,1,1,"#ffffff"],[3,2,1,1,"#ffd0de"]],
-  flower: [[0,1,2,1,"#1b5c3a"],[0,2,3,1,"#2f8f5b"],[1,3,1,1,"#2f8f5b"],[4,1,2,1,"#1b5c3a"],[3,2,3,1,"#2f8f5b"],[4,3,1,1,"#2f8f5b"],[2,3,2,2,"#e0303a"],[2,3,1,1,"#ffb3b3"],[2,5,2,1,MS_INK]],
-  flower2: [[2,0,2,1,"#c9a23a"],[0,2,6,1,"#f2c14e"],[1,1,4,1,"#f2c14e"],[1,3,4,1,"#f2c14e"],[0,4,2,2,"#f2c14e"],[4,4,2,2,"#f2c14e"],[2,1,1,1,"#fff6c8"]],
+  flower: [[0,1,2,1,"#2f5c45"],[0,2,3,1,"#4f8a68"],[1,3,1,1,"#4f8a68"],[4,1,2,1,"#2f5c45"],[3,2,3,1,"#4f8a68"],[4,3,1,1,"#4f8a68"],[2,3,2,2,"#c4555a"],[2,3,1,1,"#f0c4c2"],[2,5,2,1,MS_INK]],
+  flower2: [[2,0,2,1,"#b8994e"],[0,2,6,1,"#e3c06a"],[1,1,4,1,"#e3c06a"],[1,3,4,1,"#e3c06a"],[0,4,2,2,"#e3c06a"],[4,4,2,2,"#e3c06a"],[2,1,1,1,"#fff6c8"]],
   script: [[1,0,6,1,MS_INK],[0,1,1,7,MS_INK],[7,1,1,7,MS_INK],[1,8,6,1,MS_INK],[1,1,6,7,"#fffbe8"],[2,3,4,1,"#c79a6b"],[2,5,3,1,"#c79a6b"]],
   camera: [[2,1,3,1,MS_INK],[0,2,8,1,MS_INK],[0,3,1,5,MS_INK],[7,3,1,5,MS_INK],[0,8,8,1,MS_INK],[1,3,6,5,"#8fb3d9"],[3,4,2,2,MS_INK],[3,4,1,1,"#ffffff"],[5,3,1,1,"#f7c843"]],
   pen: [[6,0,2,1,MS_INK],[5,1,1,1,MS_INK],[7,1,1,1,MS_INK],[4,2,1,1,MS_INK],[6,2,1,1,MS_INK],[3,3,1,1,MS_INK],[5,3,1,1,MS_INK],[2,4,1,1,MS_INK],[4,4,1,1,MS_INK],[1,5,1,1,MS_INK],[3,5,1,1,MS_INK],[0,6,1,2,MS_INK],[1,7,2,1,MS_INK],[6,1,1,1,"#f07aa0"],[5,2,1,1,"#f07aa0"],[4,3,1,1,"#ffd36b"],[3,4,1,1,"#ffd36b"],[2,5,1,1,"#ffd36b"],[1,6,1,1,"#ffffff"]],
