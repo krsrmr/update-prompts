@@ -13,7 +13,7 @@
 
 ## 지금 상태 (12/15)
 
-- 열린 이슈: [#8 캐릭터(시나몬)](https://github.com/krsrmr/update-prompts/issues/8), [#10 구성](https://github.com/krsrmr/update-prompts/issues/10), [#11 문체 시험](https://github.com/krsrmr/update-prompts/issues/11), [#13 문체 논의](https://github.com/krsrmr/update-prompts/issues/13).
+- 열린 이슈: [#8 캐릭터(시나몬)](https://github.com/krsrmr/update-prompts/issues/8), [#10 구성](https://github.com/krsrmr/update-prompts/issues/10), [#11 문체 시험](https://github.com/krsrmr/update-prompts/issues/11), [#13 문체 논의](https://github.com/krsrmr/update-prompts/issues/13), [#14 진행 논의](https://github.com/krsrmr/update-prompts/issues/14).
 - 문체는 덜어내지 않고 다듬는다(12/15). 덜어낸 판 PR #12는 닫음, 브랜치 `christmas/11-style`은 비교 자료로 남김.
 - 업무 루프 재설계는 [제미나이 이슈 정리](261214%20제미나이%20이슈%20정리.md) 4장에 남은 질문과 함께 멈춰 있다(아직 이슈 없음).
 - 티팟 관련 문서(이식 계획·기본 정보 포장지)는 보류 자료로 남겨 둔다.
