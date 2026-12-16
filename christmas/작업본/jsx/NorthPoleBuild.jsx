@@ -99,15 +99,34 @@ function NorthPoleBuild({
   const finish = () => {
     if (!allPicked || sent) return;
     setSent(true);
+    const f = chosen("형태"), m = chosen("작동"), b = chosen("노림수"), x = chosen("덤");
     sendMessage(
-      `!조립: ${chosen("형태").name} | ${chosen("작동").name} | ${chosen("노림수").name} | ${chosen("덤").name} → ${productName}`
+      [
+        `!조립: ${f.name} | ${m.name} | ${b.name} | ${x.name} → ${productName}`,
+        `[OOC: 조립 실행. 내가 조립대에서 고른 네 부품으로 시제품을 완성한다. 아래 부품을 빼거나 바꾸거나 더하지 말고 그대로 합친다. 완성품 이름은 「${productName}」.]`,
+        `- 형태 · ${f.name}: ${f.desc}`,
+        `- 작동 · ${m.name}: ${m.desc}`,
+        `- 노림수 · ${b.name}: ${b.desc}`,
+        `- 덤 · ${x.name}: ${x.desc}`,
+        `[OOC: 부품마다 어떻게 붙고 움직이는지 장면 속 구체적인 순간 하나씩으로 보여 준다. 아직 써 보지 않고, 완성품을 손에 든 순간에 멈춘다.]`,
+      ].join("\n")
     );
   };
 
   const delegate = (name) => {
     if (sent) return;
     setSent(true);
-    sendMessage(`!위임: ${name}`);
+    const code = name.charCodeAt(name.length - 1) - 0xac00;
+    const ga = code >= 0 && code % 28 !== 0 ? "이" : "가";
+    const list = SLOTS.map((s) => `- ${s}: ${parts[s].map((p) => p.name).join(", ")}`);
+    sendMessage(
+      [
+        `!위임: ${name}`,
+        `[OOC: 위임 실행. 조립을 ${name}에게 맡긴다. ${name}${ga} 자기 성향대로 형태·작동·노림수·덤 네 칸에서 하나씩 골라 조립하고, 고른 이유가 ${name}답게 드러난다. 나는 옆에서 본다. 완성품 이름도 ${name}${ga} 붙인다. 오늘 입고된 부품 안에서만 고른다.]`,
+        ...list,
+        `[OOC: 고른 네 부품과 완성품 이름을 장면 안에서 분명히 밝히고, 아직 써 보지 않은 채 완성품을 손에 든 순간에 멈춘다.]`,
+      ].join("\n")
+    );
   };
 
   const bg = chosen("노림수");
