@@ -75,7 +75,7 @@ function NorthPoleGo({
     setTmode("random");
     setTarget(people[Math.floor(Math.random() * people.length)]);
   };
-  const operators = partner ? [ME, partner.name] : [ME];
+  const operators = partner ? [ME, partner.name, ...others.filter((w) => w !== partner.name)] : [ME, ...others];
 
   return (
     <Card className="w-full max-w-md border-red-700/40 bg-zinc-950 text-zinc-100 text-xs">
@@ -91,17 +91,18 @@ function NorthPoleGo({
         <div className="text-[10px] text-zinc-400">먼저 체험해 보기</div>
         <div className="space-y-1">
           <div className="text-[10px] text-zinc-500">작동시키는 사람</div>
-          <div className="flex gap-1">
+          <div className="flex gap-1 flex-wrap">
             {operators.map((w) => (
               <Button
                 key={w}
                 size="sm"
                 variant={op === w ? "default" : "outline"}
-                className="h-6 px-2 text-[11px] flex-1"
+                className="h-6 px-2 text-[11px]"
                 disabled={sent}
                 onClick={() => setOp(w)}
               >
                 {w}
+                {partner && w === partner.name ? " (담당)" : ""}
               </Button>
             ))}
           </div>
