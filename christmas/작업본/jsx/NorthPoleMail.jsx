@@ -67,7 +67,7 @@ function NorthPoleMail({
         ...head(),
         `!과제: 보고서 ${cur.no} | ${label(cur)} | 담당: ${partner.name}`,
         `[OOC: 이 건을 맡는다. 상태창 mail의 | 뒤에 이 번호(${cur.no})를 붙인다. 0이면 그 번호로 바꾼다. ptn="${partner.id}", ${partner.name} aff +1, ok +1.]`,
-        `[OOC: 본문에 대상의 ${cur.m.split(" ")[1]} 한 토막을 보여 준다. 이름(새로 지음)·성인·신분·성격·고민이 드러나고, 어긋날수록 웃기게. 황당함 밑에 이 사람이 누군가를 만나고 싶은 진짜 이유가 한 줄 묻어 있다. {{user}}와 ${partner.name}${josa(partner.name, "이", "가")} 같이 보며 반응한다.]`,
+        `[OOC: 본문은 대상의 ${cur.m.split(" ")[1]} 원문이다. 이름(새로 지음)·성인·신분·성격·고민이 드러나게, 길고 웃긴 라디오 사연처럼 쓴다. 쓰는 법은 [보고서판] 문서를 따른다. 인물 리액션은 쓰지 않는다.]`,
         `[OOC: 응답 끝, 상태창 태그 바로 위에 <NorthPoleBuild seed="${seed}" date="${date}" ptn="${partner.id}" /> 를 출력한다.]`,
       ].join("\n")
     );
