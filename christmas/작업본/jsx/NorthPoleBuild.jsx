@@ -80,6 +80,8 @@ function NorthPoleBuild({
   const [tab, setTab] = useState("형태");
   const [pick, setPick] = useState({ 형태: null, 작동: null, 노림수: null, 덤: null });
   const [sent, setSent] = useState(false);
+  const [note, setNote] = useState("");
+  const head = () => (note.trim() ? [note.trim(), ""] : []);
 
   const chosen = (slot) => (pick[slot] === null ? null : parts[slot][pick[slot]]);
   const allPicked = SLOTS.every((s) => pick[s] !== null);
@@ -102,6 +104,7 @@ function NorthPoleBuild({
     const f = chosen("형태"), m = chosen("작동"), b = chosen("노림수"), x = chosen("덤");
     sendMessage(
       [
+        ...head(),
         `!조립: ${f.name} | ${m.name} | ${b.name} | ${x.name} → ${productName}`,
         `[OOC: 조립 실행. 내가 조립대에서 고른 네 부품으로 시제품을 완성한다. 아래 부품을 빼거나 바꾸거나 더하지 말고 그대로 합친다. 완성품 이름은 「${productName}」.]`,
         `- 형태 · ${f.name}: ${f.desc}`,
@@ -121,6 +124,7 @@ function NorthPoleBuild({
     const list = SLOTS.map((s) => `- ${s}: ${parts[s].map((p) => p.name).join(", ")}`);
     sendMessage(
       [
+        ...head(),
         `!위임: ${name}`,
         `[OOC: 위임 실행. 조립을 ${name}에게 맡긴다. ${name}${ga} 자기 성향대로 형태·작동·노림수·덤 네 칸에서 하나씩 골라 조립하고, 고른 이유가 ${name}답게 드러난다. 나는 옆에서 본다. 완성품 이름도 ${name}${ga} 붙인다. 오늘 입고된 부품 안에서만 고른다.]`,
         ...list,
@@ -202,6 +206,15 @@ function NorthPoleBuild({
             </button>
           ))}
         </div>
+
+        <textarea
+          value={note}
+          onChange={(e) => setNote(e.target.value)}
+          disabled={sent}
+          rows={3}
+          placeholder="같이 보낼 내 행동·대사 (비워 둬도 됨)"
+          className="w-full rounded border border-zinc-700 bg-zinc-900 px-2 py-1.5 text-xs text-zinc-100 placeholder:text-zinc-500 resize-none"
+        />
 
         <Button className="w-full h-8 text-xs" disabled={!allPicked || sent} onClick={finish}>
           {sent ? "전송됨" : allPicked ? `완성: ${productName}` : "네 칸을 다 고르면 완성"}
