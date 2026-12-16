@@ -10,12 +10,10 @@ function NorthPole({
   met = "",
   loc = "",
   aff = "noel:0|don:0|holly:0|cin:0|rup:0",
-  ph = "daily",
   mail = "3|0",
   ok = "0",
   coin = "0",
   ptn = "",
-  dice = "",
   seed = "3197",
   flag = "",
 }) {
@@ -38,7 +36,6 @@ function NorthPole({
   };
 
   const SLOTS = ["오전", "점심", "오후", "퇴근 후", "심야"];
-  const PH_LABEL = { daily: "일상", review: "명부 심사", dev: "시제품 개발", test: "시제품 실험" };
 
   const slotIdx = useMemo(() => {
     const [h, m] = String(time).split(":").map((n) => parseInt(n, 10) || 0);
@@ -76,7 +73,9 @@ function NorthPole({
     return s;
   }, [char]);
   const metSet = useMemo(() => new Set(String(met).split("|").filter(Boolean)), [met]);
-  const [mailTotal, mailDone] = String(mail).split("|").map((n) => parseInt(n, 10) || 0);
+  const [mailTotalRaw, mailDoneRaw] = String(mail).split("|");
+  const mailTotal = parseInt(mailTotalRaw, 10) || 3;
+  const mailDone = new Set(String(mailDoneRaw || "").split("").filter((d) => d >= "1" && d <= "3")).size;
   const favCode = fav === "c_alb" ? "c_cin" : fav;
   const favNpc = NPCS.find((n) => n.code === favCode);
   const ptnNpc = NPCS.find((n) => n.id === ptn);
@@ -92,9 +91,11 @@ function NorthPole({
           <Badge variant="destructive" className="text-[10px] px-1.5 py-0">{yr}년차 {date}</Badge>
           <span className="flex items-center gap-0.5 text-zinc-300"><Clock className="w-3 h-3" /> {time}</span>
           <span className="flex items-center gap-0.5 text-amber-300"><MapPin className="w-3 h-3" /> {PLACES[here] || here}</span>
-          <Badge variant="outline" className="text-[10px] px-1.5 py-0 border-zinc-700 text-zinc-300">
-            {PH_LABEL[ph] || ph}
-          </Badge>
+          {ptnNpc && (
+            <Badge variant="outline" className="text-[10px] px-1.5 py-0 border-zinc-700 text-zinc-300">
+              과제 중 · {ptnNpc.name}
+            </Badge>
+          )}
           {mode === "서사" && favNpc && (
             <Badge className="text-[10px] px-1.5 py-0 bg-rose-700">서사:{favNpc.name}</Badge>
           )}
@@ -110,8 +111,8 @@ function NorthPole({
         <CardContent className="pt-0 px-3 pb-3 space-y-2">
           <Separator className="bg-zinc-800" />
           <div className="flex items-center justify-between text-[10px] text-zinc-400 px-0.5">
-            <span>누적 <b className="text-zinc-200">{turn}턴</b> · 승인 <b className="text-zinc-200">{ok}건</b></span>
-            {ptnNpc && <span>담당: <b className="text-amber-300">{ptnNpc.name}</b>{dice ? ` (🎲${dice})` : ""}</span>}
+            <span>누적 <b className="text-zinc-200">{turn}턴</b> · 투하 <b className="text-zinc-200">{ok}건</b></span>
+            {ptnNpc && <span>담당: <b className="text-amber-300">{ptnNpc.name}</b></span>}
             {mode === "서사" && (
               <Button size="sm" variant="outline" className="h-5 px-2 text-[10px]" onClick={() => sendMessage("!모드변경 [기본]")}>
                 기본 모드
