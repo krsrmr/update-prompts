@@ -2,6 +2,7 @@ function NorthPoleBuild({
   seed = "3197",
   date = "12/16",
   ptn = "",
+  goal = "",
 }) {
   // 칸|이름|설명|이름 조각|그림  (그림은 첫판용 이모지, 나중에 이미지 주소로 바꿔 끼운다)
   const RAW = `형태|벨벳 초커|목에 딱 맞게 감기는 부드러운 검정 목걸이|초커|📿
@@ -124,6 +125,7 @@ function NorthPoleBuild({
     setSent(true);
     const head = note.trim() ? [note.trim(), ""] : [];
     const setPtn = fixed ? [] : [`[OOC: 이 건의 담당은 ${partner.name}. 상태창 ptn을 ${partner.id}로 적는다.]`];
+    const aim = goal.trim() ? [`[OOC: 이번 과제: ${goal.trim()}]`] : [];
     if (mode === "build") {
       const f = chosen("형태"), m = chosen("작동"), b = chosen("노림수"), x = chosen("덤");
       sendMessage(
@@ -132,6 +134,7 @@ function NorthPoleBuild({
           `!조립: ${f.name} | ${m.name} | ${b.name} | ${x.name} → ${productName}`,
           `[OOC: 조립 실행. ${sentence}. 아래 네 부품을 빼거나 바꾸거나 더하지 말고 그대로 합친다. 완성품 이름은 「${productName}」.]`,
           ...setPtn,
+          ...aim,
           `- 형태 · ${f.name}: ${f.desc}`,
           `- 작동 · ${m.name}: ${m.desc}`,
           `- 노림수 · ${b.name}: ${b.desc}`,
@@ -147,6 +150,7 @@ function NorthPoleBuild({
           `!위임: ${partner.name}`,
           `[OOC: 위임 실행. ${sentence}. ${ga(partner.name)} 자기 성향대로 형태·작동·노림수·덤 네 칸에서 하나씩 골라 조립하고, 고른 이유가 ${partner.name}답게 드러난다. 완성품 이름도 ${ga(partner.name)} 붙인다. 오늘 입고된 부품 안에서만 고른다.]`,
           ...setPtn,
+          ...aim,
           ...list,
           `[OOC: 고른 네 부품과 완성품 이름을 장면 안에서 분명히 밝히고, 아직 써 보지 않은 채 완성품을 손에 든 순간에 멈춘다. 응답 끝, 상태창 태그 바로 위에 갈림길 카드 NorthPoleGo(item="(완성품 이름)", ptn="${partner.id}")를 출력한다.]`,
         ].join("\n")
@@ -170,6 +174,12 @@ function NorthPoleBuild({
         </div>
       </CardHeader>
       <CardContent className="p-3 space-y-3">
+        {goal.trim() && (
+          <div className="rounded border border-pink-800/60 bg-pink-950/30 px-2.5 py-2 space-y-0.5">
+            <div className="text-[10px] font-semibold text-pink-300">🎯 이번 과제</div>
+            <div className="text-[12px] leading-snug text-zinc-100">{goal}</div>
+          </div>
+        )}
         {fixed ? (
           <div className="text-[11px] text-zinc-300">
             오늘 담당: <b className="text-pink-200">{fixed.name}</b>
