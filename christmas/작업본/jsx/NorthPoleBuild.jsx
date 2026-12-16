@@ -136,7 +136,7 @@ function NorthPoleBuild({
           `- 작동 · ${m.name}: ${m.desc}`,
           `- 노림수 · ${b.name}: ${b.desc}`,
           `- 덤 · ${x.name}: ${x.desc}`,
-          `[OOC: 부품마다 어떻게 붙고 움직이는지 장면 속 구체적인 순간 하나씩으로 보여 준다. 아직 써 보지 않고, 완성품을 손에 든 순간에 멈춘다. 응답 끝, 상태창 태그 바로 위에 <NorthPoleGo item="${productName}" ptn="${partner.id}" /> 를 출력한다.]`,
+          `[OOC: 부품마다 어떻게 붙고 움직이는지 장면 속 구체적인 순간 하나씩으로 보여 준다. 아직 써 보지 않고, 완성품을 손에 든 순간에 멈춘다. 응답 끝, 상태창 태그 바로 위에 갈림길 카드 NorthPoleGo(item="${productName}", ptn="${partner.id}")를 출력한다.]`,
         ].join("\n")
       );
     } else {
@@ -148,7 +148,7 @@ function NorthPoleBuild({
           `[OOC: 위임 실행. ${sentence}. ${ga(partner.name)} 자기 성향대로 형태·작동·노림수·덤 네 칸에서 하나씩 골라 조립하고, 고른 이유가 ${partner.name}답게 드러난다. 완성품 이름도 ${ga(partner.name)} 붙인다. 오늘 입고된 부품 안에서만 고른다.]`,
           ...setPtn,
           ...list,
-          `[OOC: 고른 네 부품과 완성품 이름을 장면 안에서 분명히 밝히고, 아직 써 보지 않은 채 완성품을 손에 든 순간에 멈춘다. 응답 끝, 상태창 태그 바로 위에 <NorthPoleGo item="(완성품 이름)" ptn="${partner.id}" /> 를 출력한다.]`,
+          `[OOC: 고른 네 부품과 완성품 이름을 장면 안에서 분명히 밝히고, 아직 써 보지 않은 채 완성품을 손에 든 순간에 멈춘다. 응답 끝, 상태창 태그 바로 위에 갈림길 카드 NorthPoleGo(item="(완성품 이름)", ptn="${partner.id}")를 출력한다.]`,
         ].join("\n")
       );
     }

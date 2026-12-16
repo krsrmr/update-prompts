@@ -35,7 +35,7 @@ function NorthPoleGo({
 
   const watching = op && op !== ME && target !== ME;
   const head = () => (note.trim() ? [note.trim(), ""] : []);
-  const goTag = `<NorthPoleGo item="${item}" ptn="${ptn}" />`;
+  const goTag = `갈림길 카드 NorthPoleGo(item="${item}", ptn="${ptn}")`;
 
   const tryIt = () => {
     if (!op || !target || sent) return;
@@ -49,7 +49,7 @@ function NorthPoleGo({
         watching
           ? "[OOC: 나는 옆에서 거의 보기만 한다. 짧은 장면으로, 이 응답과 다음 응답 안에 끝낸다.]"
           : "[OOC: 짧은 장면으로, 이 응답과 다음 응답 안에 끝낸다.]",
-        `[OOC: 체험이 끝나는 응답 끝, 상태창 태그 바로 위에 ${goTag} 를 출력한다.]`,
+        `[OOC: 체험이 끝나는 응답 끝, 상태창 태그 바로 위에 ${goTag}를 다시 출력한다.]`,
       ].join("\n")
     );
   };
@@ -63,7 +63,7 @@ function NorthPoleGo({
         `!투하: ${item}`,
         `[OOC: 투하 실행. ${itemObj} 오늘 맡은 보고서의 대상에게 보낸다.]`,
         "[OOC: 판정은 test 다이스 결과를 따른다. 현장에서도 그 결과대로 벌어진다.]",
-        `[OOC: 현장 모습은 본문에 몇 문장으로 짧게 쓴다. 이어서 응답 끝, 상태창 태그 바로 위에 현장에서 벌어진 개판을 사무적인 말투로 적은 보고서를 출력한다: <NorthPoleDoc type="투하 보고서" title="(건 제목)" author="(담당 이름)" date="(오늘 MM/DD)" body="(줄바꿈 없는 한 줄)" comments={["이름|코멘트", ...]} stamp="(짧은 도장 문구)" />]`,
+        `[OOC: 현장 모습은 본문에 몇 문장으로 짧게 쓴다. 이어서 응답 끝, 상태창 태그 바로 위에 현장에서 벌어진 개판을 사무적인 말투로 적은 투하 보고서 카드 NorthPoleDoc를 출력한다. 칸은 [체험·투하] 문서대로.]`,
       ].join("\n")
     );
   };
