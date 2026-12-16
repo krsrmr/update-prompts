@@ -18,6 +18,7 @@ function NorthPoleGo({
 
   const [op, setOp] = useState(null);
   const [target, setTarget] = useState(null);
+  const [tmode, setTmode] = useState(null);
   const [note, setNote] = useState("");
   const [sent, setSent] = useState(false);
 
@@ -68,6 +69,12 @@ function NorthPoleGo({
   };
 
   const people = [ME, ...NPCS.map((n) => n.name)];
+  const others = NPCS.map((n) => n.name);
+  const rollTarget = () => {
+    if (sent) return;
+    setTmode("random");
+    setTarget(people[Math.floor(Math.random() * people.length)]);
+  };
   const operators = partner ? [ME, partner.name] : [ME];
 
   return (
@@ -101,20 +108,57 @@ function NorthPoleGo({
         </div>
         <div className="space-y-1">
           <div className="text-[10px] text-zinc-500">써 볼 대상</div>
-          <div className="flex gap-1 flex-wrap">
-            {people.map((w) => (
-              <Button
-                key={w}
-                size="sm"
-                variant={target === w ? "default" : "outline"}
-                className="h-6 px-2 text-[11px]"
-                disabled={sent}
-                onClick={() => setTarget(w)}
-              >
-                {w}
-              </Button>
-            ))}
+          <div className="flex gap-1">
+            <Button
+              size="sm"
+              variant={tmode === "me" ? "default" : "outline"}
+              className="h-6 px-2 text-[11px] flex-1"
+              disabled={sent}
+              onClick={() => {
+                setTmode("me");
+                setTarget(ME);
+              }}
+            >
+              나
+            </Button>
+            <Button
+              size="sm"
+              variant={tmode === "pick" ? "default" : "outline"}
+              className="h-6 px-2 text-[11px] flex-1"
+              disabled={sent}
+              onClick={() => {
+                setTmode("pick");
+                setTarget(null);
+              }}
+            >
+              고르기
+            </Button>
+            <Button
+              size="sm"
+              variant={tmode === "random" ? "default" : "outline"}
+              className="h-6 px-2 text-[11px] flex-1"
+              disabled={sent || tmode === "random"}
+              onClick={rollTarget}
+            >
+              {tmode === "random" ? `🎲 ${target}` : "🎲 랜덤"}
+            </Button>
           </div>
+          {tmode === "pick" && (
+            <div className="flex gap-1 flex-wrap pt-1">
+              {others.map((w) => (
+                <Button
+                  key={w}
+                  size="sm"
+                  variant={target === w ? "default" : "outline"}
+                  className="h-6 px-2 text-[11px]"
+                  disabled={sent}
+                  onClick={() => setTarget(w)}
+                >
+                  {w}
+                </Button>
+              ))}
+            </div>
+          )}
         </div>
 
         <div className="text-center text-[11px] text-red-200 bg-red-950/30 border border-red-900/50 rounded py-1.5">
