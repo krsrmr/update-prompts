@@ -1,6 +1,7 @@
 function NorthPoleBuild({
   seed = "3197",
   date = "12/16",
+  ptn = "",
 }) {
   // 칸|이름|설명|이름 조각|그림  (그림은 첫판용 이모지, 나중에 이미지 주소로 바꿔 끼운다)
   const RAW = `형태|벨벳 초커|목에 딱 맞게 감기는 부드러운 검정 목걸이|초커|📿
@@ -55,7 +56,18 @@ function NorthPoleBuild({
   const SLOTS = ["형태", "작동", "노림수", "덤"];
   const SALT = { 형태: 0x9e3779b1, 작동: 0x85ebca6b, 노림수: 0xc2b2ae35, 덤: 0x27d4eb2f };
   const PER_DAY = 5;
-  const PARTNERS = ["노엘", "도너", "홀리", "시나몬", "루프"];
+  const NPCS = [
+    { id: "noel", name: "노엘" },
+    { id: "don", name: "도너" },
+    { id: "holly", name: "홀리" },
+    { id: "cin", name: "시나몬" },
+    { id: "rup", name: "루프" },
+  ];
+  const josa = (w, a, b) => {
+    const c = w.charCodeAt(w.length - 1) - 0xac00;
+    return c >= 0 && c % 28 !== 0 ? a : b;
+  };
+  const ga = (w) => w + josa(w, "이", "가");
 
   const parts = useMemo(() => {
     const all = RAW.split("\n").map((line) => {
@@ -77,19 +89,28 @@ function NorthPoleBuild({
     return out;
   }, [seed]);
 
+  const fixed = NPCS.find((n) => n.id === ptn) || null;
+  const [partner, setPartner] = useState(fixed);
+  const [mode, setMode] = useState("build");
   const [tab, setTab] = useState("형태");
   const [pick, setPick] = useState({ 형태: null, 작동: null, 노림수: null, 덤: null });
-  const [sent, setSent] = useState(false);
   const [note, setNote] = useState("");
-  const head = () => (note.trim() ? [note.trim(), ""] : []);
+  const [sent, setSent] = useState(false);
 
   const chosen = (slot) => (pick[slot] === null ? null : parts[slot][pick[slot]]);
   const allPicked = SLOTS.every((s) => pick[s] !== null);
-
   const productName = [chosen("작동"), chosen("형태"), chosen("덤")]
     .filter(Boolean)
     .map((p) => p.frag)
     .join(" ");
+
+  const sentence = !partner
+    ? "먼저 오늘 같이 할 담당을 고르세요"
+    : mode === "build"
+    ? `내가 조립한다 · 옆에서 ${ga(partner.name)} 돕는다`
+    : `${partner.name}에게 맡긴다 · 나는 옆에서 본다`;
+
+  const ready = partner && (mode === "delegate" || allPicked);
 
   const choose = (i) => {
     if (sent) return;
@@ -98,39 +119,39 @@ function NorthPoleBuild({
     if (next && pick[next] === null) setTab(next);
   };
 
-  const finish = () => {
-    if (!allPicked || sent) return;
+  const send = () => {
+    if (!ready || sent) return;
     setSent(true);
-    const f = chosen("형태"), m = chosen("작동"), b = chosen("노림수"), x = chosen("덤");
-    sendMessage(
-      [
-        ...head(),
-        `!조립: ${f.name} | ${m.name} | ${b.name} | ${x.name} → ${productName}`,
-        `[OOC: 조립 실행. 내가 조립대에서 고른 네 부품으로 시제품을 완성한다. 아래 부품을 빼거나 바꾸거나 더하지 말고 그대로 합친다. 완성품 이름은 「${productName}」.]`,
-        `- 형태 · ${f.name}: ${f.desc}`,
-        `- 작동 · ${m.name}: ${m.desc}`,
-        `- 노림수 · ${b.name}: ${b.desc}`,
-        `- 덤 · ${x.name}: ${x.desc}`,
-        `[OOC: 부품마다 어떻게 붙고 움직이는지 장면 속 구체적인 순간 하나씩으로 보여 준다. 아직 써 보지 않고, 완성품을 손에 든 순간에 멈춘다. 응답 끝, 상태창 태그 바로 위에 <NorthPoleGo item="${productName}" /> 를 출력한다.]`,
-      ].join("\n")
-    );
-  };
-
-  const delegate = (name) => {
-    if (sent) return;
-    setSent(true);
-    const code = name.charCodeAt(name.length - 1) - 0xac00;
-    const ga = code >= 0 && code % 28 !== 0 ? "이" : "가";
-    const list = SLOTS.map((s) => `- ${s}: ${parts[s].map((p) => p.name).join(", ")}`);
-    sendMessage(
-      [
-        ...head(),
-        `!위임: ${name}`,
-        `[OOC: 위임 실행. 조립을 ${name}에게 맡긴다. ${name}${ga} 자기 성향대로 형태·작동·노림수·덤 네 칸에서 하나씩 골라 조립하고, 고른 이유가 ${name}답게 드러난다. 나는 옆에서 본다. 완성품 이름도 ${name}${ga} 붙인다. 오늘 입고된 부품 안에서만 고른다.]`,
-        ...list,
-        `[OOC: 고른 네 부품과 완성품 이름을 장면 안에서 분명히 밝히고, 아직 써 보지 않은 채 완성품을 손에 든 순간에 멈춘다. 응답 끝, 상태창 태그 바로 위에 <NorthPoleGo item="(완성품 이름)" /> 를 출력한다.]`,
-      ].join("\n")
-    );
+    const head = note.trim() ? [note.trim(), ""] : [];
+    const setPtn = fixed ? [] : [`[OOC: 이 건의 담당은 ${partner.name}. 상태창 ptn을 ${partner.id}로 적는다.]`];
+    if (mode === "build") {
+      const f = chosen("형태"), m = chosen("작동"), b = chosen("노림수"), x = chosen("덤");
+      sendMessage(
+        [
+          ...head,
+          `!조립: ${f.name} | ${m.name} | ${b.name} | ${x.name} → ${productName}`,
+          `[OOC: 조립 실행. ${sentence}. 아래 네 부품을 빼거나 바꾸거나 더하지 말고 그대로 합친다. 완성품 이름은 「${productName}」.]`,
+          ...setPtn,
+          `- 형태 · ${f.name}: ${f.desc}`,
+          `- 작동 · ${m.name}: ${m.desc}`,
+          `- 노림수 · ${b.name}: ${b.desc}`,
+          `- 덤 · ${x.name}: ${x.desc}`,
+          `[OOC: 부품마다 어떻게 붙고 움직이는지 장면 속 구체적인 순간 하나씩으로 보여 준다. 아직 써 보지 않고, 완성품을 손에 든 순간에 멈춘다. 응답 끝, 상태창 태그 바로 위에 <NorthPoleGo item="${productName}" ptn="${partner.id}" /> 를 출력한다.]`,
+        ].join("\n")
+      );
+    } else {
+      const list = SLOTS.map((s) => `- ${s}: ${parts[s].map((p) => p.name).join(", ")}`);
+      sendMessage(
+        [
+          ...head,
+          `!위임: ${partner.name}`,
+          `[OOC: 위임 실행. ${sentence}. ${ga(partner.name)} 자기 성향대로 형태·작동·노림수·덤 네 칸에서 하나씩 골라 조립하고, 고른 이유가 ${partner.name}답게 드러난다. 완성품 이름도 ${ga(partner.name)} 붙인다. 오늘 입고된 부품 안에서만 고른다.]`,
+          ...setPtn,
+          ...list,
+          `[OOC: 고른 네 부품과 완성품 이름을 장면 안에서 분명히 밝히고, 아직 써 보지 않은 채 완성품을 손에 든 순간에 멈춘다. 응답 끝, 상태창 태그 바로 위에 <NorthPoleGo item="(완성품 이름)" ptn="${partner.id}" /> 를 출력한다.]`,
+        ].join("\n")
+      );
+    }
   };
 
   const bg = chosen("노림수");
@@ -149,63 +170,116 @@ function NorthPoleBuild({
         </div>
       </CardHeader>
       <CardContent className="p-3 space-y-3">
-        <div className="flex gap-3">
-          <div className="relative w-28 h-28 shrink-0 rounded-lg bg-zinc-900 border border-zinc-700 overflow-hidden flex items-center justify-center">
-            {bg && <div className="absolute inset-0 flex items-center justify-center text-6xl opacity-20">{bg.pic}</div>}
-            <div
-              className={`relative w-16 h-16 rounded-full flex items-center justify-center text-4xl ${
-                motion ? "ring-2 ring-pink-400/80 shadow-lg shadow-pink-500/30" : ""
-              }`}
-            >
-              {shape ? shape.pic : <span className="text-zinc-600 text-sm">형태</span>}
+        {fixed ? (
+          <div className="text-[11px] text-zinc-300">
+            오늘 담당: <b className="text-pink-200">{fixed.name}</b>
+          </div>
+        ) : (
+          <div className="space-y-1">
+            <div className="text-[10px] text-zinc-400">오늘 같이 할 담당</div>
+            <div className="flex gap-1">
+              {NPCS.map((n) => (
+                <Button
+                  key={n.id}
+                  size="sm"
+                  variant={partner && partner.id === n.id ? "default" : "outline"}
+                  className="h-6 px-1 text-[10px] flex-1"
+                  disabled={sent}
+                  onClick={() => setPartner(n)}
+                >
+                  {n.name}
+                </Button>
+              ))}
             </div>
-            {motion && <div className="absolute bottom-1 left-1 text-lg">{motion.pic}</div>}
-            {extra && <div className="absolute top-1 right-1 text-lg">{extra.pic}</div>}
           </div>
-          <div className="flex-1 space-y-1">
-            <div className="text-[10px] text-zinc-400">제품명</div>
-            <div className="text-sm font-semibold text-pink-200 min-h-[20px]">{productName || "—"}</div>
-            {SLOTS.map((s) => (
-              <div key={s} className="text-[10px] text-zinc-400">
-                {s}: <span className="text-zinc-200">{chosen(s) ? chosen(s).name : "—"}</span>
-              </div>
-            ))}
-          </div>
-        </div>
+        )}
 
         <div className="flex gap-1">
-          {SLOTS.map((s) => (
-            <Button
-              key={s}
-              size="sm"
-              variant={tab === s ? "default" : "outline"}
-              className="h-6 px-2 text-[11px] flex-1"
-              onClick={() => setTab(s)}
-            >
-              {s}
-              {pick[s] !== null ? " ✓" : ""}
-            </Button>
-          ))}
+          <Button
+            size="sm"
+            variant={mode === "build" ? "default" : "outline"}
+            className="h-7 text-[11px] flex-1"
+            disabled={sent}
+            onClick={() => setMode("build")}
+          >
+            내가 조립
+          </Button>
+          <Button
+            size="sm"
+            variant={mode === "delegate" ? "default" : "outline"}
+            className="h-7 text-[11px] flex-1"
+            disabled={sent}
+            onClick={() => setMode("delegate")}
+          >
+            담당에게 맡기기
+          </Button>
         </div>
 
-        <div className="space-y-1">
-          {parts[tab].map((p, i) => (
-            <button
-              key={p.name}
-              type="button"
-              onClick={() => choose(i)}
-              className={`w-full text-left flex items-start gap-2 rounded px-2 py-1.5 border ${
-                pick[tab] === i ? "border-pink-500 bg-pink-950/40" : "border-zinc-800 bg-zinc-900/60"
-              }`}
-            >
-              <span className="text-base leading-none pt-0.5">{p.pic}</span>
-              <span>
-                <span className="block text-zinc-100">{p.name}</span>
-                <span className="block text-[10px] text-zinc-400">{p.desc}</span>
-              </span>
-            </button>
-          ))}
+        <div className="text-center text-[11px] text-pink-200 bg-pink-950/30 border border-pink-900/50 rounded py-1.5">
+          {sentence}
         </div>
+
+        {mode === "build" && (
+          <>
+            <div className="flex gap-3">
+              <div className="relative w-28 h-28 shrink-0 rounded-lg bg-zinc-900 border border-zinc-700 overflow-hidden flex items-center justify-center">
+                {bg && <div className="absolute inset-0 flex items-center justify-center text-6xl opacity-20">{bg.pic}</div>}
+                <div
+                  className={`relative w-16 h-16 rounded-full flex items-center justify-center text-4xl ${
+                    motion ? "ring-2 ring-pink-400/80 shadow-lg shadow-pink-500/30" : ""
+                  }`}
+                >
+                  {shape ? shape.pic : <span className="text-zinc-600 text-sm">형태</span>}
+                </div>
+                {motion && <div className="absolute bottom-1 left-1 text-lg">{motion.pic}</div>}
+                {extra && <div className="absolute top-1 right-1 text-lg">{extra.pic}</div>}
+              </div>
+              <div className="flex-1 space-y-1">
+                <div className="text-[10px] text-zinc-400">제품명</div>
+                <div className="text-sm font-semibold text-pink-200 min-h-[20px]">{productName || "—"}</div>
+                {SLOTS.map((s) => (
+                  <div key={s} className="text-[10px] text-zinc-400">
+                    {s}: <span className="text-zinc-200">{chosen(s) ? chosen(s).name : "—"}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="flex gap-1">
+              {SLOTS.map((s) => (
+                <Button
+                  key={s}
+                  size="sm"
+                  variant={tab === s ? "default" : "outline"}
+                  className="h-6 px-2 text-[11px] flex-1"
+                  onClick={() => setTab(s)}
+                >
+                  {s}
+                  {pick[s] !== null ? " ✓" : ""}
+                </Button>
+              ))}
+            </div>
+
+            <div className="space-y-1">
+              {parts[tab].map((p, i) => (
+                <button
+                  key={p.name}
+                  type="button"
+                  onClick={() => choose(i)}
+                  className={`w-full text-left flex items-start gap-2 rounded px-2 py-1.5 border ${
+                    pick[tab] === i ? "border-pink-500 bg-pink-950/40" : "border-zinc-800 bg-zinc-900/60"
+                  }`}
+                >
+                  <span className="text-base leading-none pt-0.5">{p.pic}</span>
+                  <span>
+                    <span className="block text-zinc-100">{p.name}</span>
+                    <span className="block text-[10px] text-zinc-400">{p.desc}</span>
+                  </span>
+                </button>
+              ))}
+            </div>
+          </>
+        )}
 
         <textarea
           value={note}
@@ -216,27 +290,17 @@ function NorthPoleBuild({
           className="w-full rounded border border-zinc-700 bg-zinc-900 px-2 py-1.5 text-xs text-zinc-100 placeholder:text-zinc-500 resize-none"
         />
 
-        <Button className="w-full h-8 text-xs" disabled={!allPicked || sent} onClick={finish}>
-          {sent ? "전송됨" : allPicked ? `완성: ${productName}` : "네 칸을 다 고르면 완성"}
+        <Button className="w-full h-8 text-xs" disabled={!ready || sent} onClick={send}>
+          {sent
+            ? "전송됨"
+            : !partner
+            ? "담당을 먼저 고르세요"
+            : mode === "delegate"
+            ? `${partner.name}에게 맡기기`
+            : allPicked
+            ? `완성: ${productName}`
+            : "네 칸을 다 고르면 완성"}
         </Button>
-
-        <div className="space-y-1">
-          <div className="text-[10px] text-zinc-400">고르기 귀찮으면 맡기기</div>
-          <div className="flex gap-1">
-            {PARTNERS.map((n) => (
-              <Button
-                key={n}
-                size="sm"
-                variant="outline"
-                className="h-6 px-1 text-[10px] flex-1"
-                disabled={sent}
-                onClick={() => delegate(n)}
-              >
-                {n}
-              </Button>
-            ))}
-          </div>
-        </div>
       </CardContent>
     </Card>
   );
