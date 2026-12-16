@@ -13,6 +13,7 @@ function NorthPole({
   ph = "daily",
   mail = "3|0",
   ok = "0",
+  coin = "0",
   ptn = "",
   dice = "",
   seed = "3197",
@@ -99,6 +100,7 @@ function NorthPole({
           )}
         </div>
         <div className="flex items-center gap-1 text-zinc-400 shrink-0">
+          <span className="text-amber-300 mr-1">🪙 {coin}</span>
           <Mail className="w-3 h-3" /> {mailDone}/{mailTotal}
           {open ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
         </div>
@@ -216,9 +218,12 @@ function NorthPole({
                   게시판
                 </Button>
               </div>
-              <div className="grid grid-cols-2 gap-1.5">
+              <div className="grid grid-cols-3 gap-1.5">
                 <Button size="sm" variant="outline" className="h-7 text-[11px]" onClick={() => sendMessage("!도움말")}>
                   도움말
+                </Button>
+                <Button size="sm" variant="outline" className="h-7 text-[11px]" onClick={() => sendMessage("!조립대")}>
+                  조립대
                 </Button>
                 <Button size="sm" variant="destructive" className="h-7 text-[11px]" onClick={() => sendMessage("!다음날")}>
                   <Calendar className="w-3 h-3 mr-1" /> 다음날
