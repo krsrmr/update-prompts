@@ -77,6 +77,11 @@ function NorthPoleGo({
   };
   const operators = partner ? [ME, partner.name, ...others.filter((w) => w !== partner.name)] : [ME, ...others];
 
+  const [route, setRoute] = useState(null);
+  const ready = route === "drop" || (route === "try" && op && target);
+  const go = () => (route === "drop" ? drop() : tryIt());
+  const dropLine = `${itemObj} 오늘 맡은 보고서의 대상에게 바로 보낸다`;
+
   return (
     <Card className="w-full max-w-md border-red-700/40 bg-zinc-950 text-zinc-100 text-xs">
       <CardHeader className="py-2.5 px-3 border-b border-zinc-800">
@@ -88,101 +93,120 @@ function NorthPoleGo({
         </div>
       </CardHeader>
       <CardContent className="p-3 space-y-3">
-        <div className="text-[10px] text-zinc-400">먼저 체험해 보기</div>
-        <div className="space-y-1">
-          <div className="text-[10px] text-zinc-500">작동시키는 사람</div>
-          <div className="flex gap-1 flex-wrap">
-            {operators.map((w) => (
-              <Button
-                key={w}
-                size="sm"
-                variant={op === w ? "default" : "outline"}
-                className="h-6 px-2 text-[11px]"
-                disabled={sent}
-                onClick={() => setOp(w)}
-              >
-                {w}
-                {partner && w === partner.name ? " (담당)" : ""}
-              </Button>
-            ))}
-          </div>
-        </div>
-        <div className="space-y-1">
-          <div className="text-[10px] text-zinc-500">써 볼 대상</div>
-          <div className="flex gap-1">
-            <Button
-              size="sm"
-              variant={tmode === "me" ? "default" : "outline"}
-              className="h-6 px-2 text-[11px] flex-1"
-              disabled={sent}
-              onClick={() => {
-                setTmode("me");
-                setTarget(ME);
-              }}
-            >
-              나
-            </Button>
-            <Button
-              size="sm"
-              variant={tmode === "pick" ? "default" : "outline"}
-              className="h-6 px-2 text-[11px] flex-1"
-              disabled={sent}
-              onClick={() => {
-                setTmode("pick");
-                setTarget(null);
-              }}
-            >
-              고르기
-            </Button>
-            <Button
-              size="sm"
-              variant={tmode === "random" ? "default" : "outline"}
-              className="h-6 px-2 text-[11px] flex-1"
-              disabled={sent || tmode === "random"}
-              onClick={rollTarget}
-            >
-              {tmode === "random" ? `🎲 ${target}` : "🎲 랜덤"}
-            </Button>
-          </div>
-          {tmode === "pick" && (
-            <div className="flex gap-1 flex-wrap pt-1">
-              {others.map((w) => (
-                <Button
-                  key={w}
-                  size="sm"
-                  variant={target === w ? "default" : "outline"}
-                  className="h-6 px-2 text-[11px]"
-                  disabled={sent}
-                  onClick={() => setTarget(w)}
-                >
-                  {w}
-                </Button>
-              ))}
-            </div>
-          )}
-        </div>
-
-        <div className="text-center text-[11px] text-red-200 bg-red-950/30 border border-red-900/50 rounded py-1.5">
-          {sentence}
-        </div>
-
-        <textarea
-          value={note}
-          onChange={(e) => setNote(e.target.value)}
-          disabled={sent}
-          rows={3}
-          placeholder="같이 보낼 내 행동·대사 (비워 둬도 됨)"
-          className="w-full rounded border border-zinc-700 bg-zinc-900 px-2 py-1.5 text-xs text-zinc-100 placeholder:text-zinc-500 resize-none"
-        />
-
-        <div className="flex gap-2">
-          <Button className="flex-1 h-8 text-xs" variant="outline" disabled={!op || !target || sent} onClick={tryIt}>
-            체험 시작
-          </Button>
-          <Button className="flex-1 h-8 text-xs" disabled={sent} onClick={drop}>
+        <div className="grid grid-cols-2 gap-2">
+          <Button
+            className="h-9 text-xs"
+            variant={route === "drop" ? "default" : "outline"}
+            disabled={sent}
+            onClick={() => setRoute("drop")}
+          >
             바로 투하
           </Button>
+          <Button
+            className="h-9 text-xs"
+            variant={route === "try" ? "default" : "outline"}
+            disabled={sent}
+            onClick={() => setRoute("try")}
+          >
+            체험 후 투하
+          </Button>
         </div>
+
+        {route === "try" && (
+          <div className="space-y-3 rounded border border-zinc-800 bg-zinc-900/50 p-2.5">
+            <div className="space-y-1">
+              <div className="text-[10px] text-zinc-500">작동시키는 사람</div>
+              <div className="flex gap-1 flex-wrap">
+                {operators.map((w) => (
+                  <Button
+                    key={w}
+                    size="sm"
+                    variant={op === w ? "default" : "outline"}
+                    className="h-6 px-2 text-[11px]"
+                    disabled={sent}
+                    onClick={() => setOp(w)}
+                  >
+                    {w}
+                    {partner && w === partner.name ? " (담당)" : ""}
+                  </Button>
+                ))}
+              </div>
+            </div>
+            <div className="space-y-1">
+              <div className="text-[10px] text-zinc-500">써 볼 대상</div>
+              <div className="flex gap-1">
+                <Button
+                  size="sm"
+                  variant={tmode === "me" ? "default" : "outline"}
+                  className="h-6 px-2 text-[11px] flex-1"
+                  disabled={sent}
+                  onClick={() => {
+                    setTmode("me");
+                    setTarget(ME);
+                  }}
+                >
+                  나
+                </Button>
+                <Button
+                  size="sm"
+                  variant={tmode === "pick" ? "default" : "outline"}
+                  className="h-6 px-2 text-[11px] flex-1"
+                  disabled={sent}
+                  onClick={() => {
+                    setTmode("pick");
+                    setTarget(null);
+                  }}
+                >
+                  고르기
+                </Button>
+                <Button
+                  size="sm"
+                  variant={tmode === "random" ? "default" : "outline"}
+                  className="h-6 px-2 text-[11px] flex-1"
+                  disabled={sent || tmode === "random"}
+                  onClick={rollTarget}
+                >
+                  {tmode === "random" ? `🎲 ${target}` : "🎲 랜덤"}
+                </Button>
+              </div>
+              {tmode === "pick" && (
+                <div className="flex gap-1 flex-wrap pt-1">
+                  {others.map((w) => (
+                    <Button
+                      key={w}
+                      size="sm"
+                      variant={target === w ? "default" : "outline"}
+                      className="h-6 px-2 text-[11px]"
+                      disabled={sent}
+                      onClick={() => setTarget(w)}
+                    >
+                      {w}
+                    </Button>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+        )}
+
+        {route && (
+          <div className="space-y-3">
+            <div className="text-center text-[11px] text-red-200 bg-red-950/30 border border-red-900/50 rounded py-1.5 px-2">
+              {route === "drop" ? dropLine : sentence}
+            </div>
+            <textarea
+              value={note}
+              onChange={(e) => setNote(e.target.value)}
+              disabled={sent}
+              rows={3}
+              placeholder="같이 보낼 내 행동·대사 (비워 둬도 됨)"
+              className="w-full rounded border border-zinc-700 bg-zinc-900 px-2 py-1.5 text-xs text-zinc-100 placeholder:text-zinc-500 resize-none"
+            />
+            <Button className="w-full h-8 text-xs" disabled={!ready || sent} onClick={go}>
+              {route === "drop" ? "투하" : "체험 시작"}
+            </Button>
+          </div>
+        )}
         {sent && <div className="text-center text-[10px] text-zinc-500">전송됨</div>}
       </CardContent>
     </Card>
