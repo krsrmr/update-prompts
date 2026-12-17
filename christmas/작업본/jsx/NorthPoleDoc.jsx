@@ -8,6 +8,22 @@ function NorthPoleDoc({
   stamp = "결재 완료",
 }) {
   const commentList = Array.isArray(comments) ? comments : [];
+  const isDrop = type === "투하 보고서";
+  const [note, setNote] = useState("");
+  const [sent, setSent] = useState(false);
+  const confirm = () => {
+    if (sent) return;
+    setSent(true);
+    const head = note.trim() ? [note.trim(), ""] : [];
+    sendMessage(
+      [
+        ...head,
+        `!보고서 확인: ${title}`,
+        "[OOC: 투하 보고서 확인 실행. 상태창 coin +1, ok +1.]",
+        "[OOC: 이어서 사내 후폭풍. 현장의 엉망이 사무실 위기로 번지기 시작한다(감사, 시말서, 소문 등). 이 건의 담당이 가장 깊게 엮인다. 후폭풍이 마무리되는 응답에서 상태창 ptn을 비운다.]",
+      ].join("\n")
+    );
+  };
 
   return (
     <Card className="w-full max-w-md border-stone-600/60 bg-stone-950 text-stone-100 text-xs">
@@ -46,6 +62,21 @@ function NorthPoleDoc({
                 </div>
               );
             })}
+          </div>
+        )}
+        {isDrop && (
+          <div className="space-y-2 pt-1">
+            <textarea
+              value={note}
+              onChange={(e) => setNote(e.target.value)}
+              disabled={sent}
+              rows={2}
+              placeholder="같이 보낼 내 행동·대사 (비워 둬도 됨)"
+              className="w-full rounded border border-stone-700 bg-stone-900 px-2 py-1.5 text-xs text-stone-100 placeholder:text-stone-500 resize-none"
+            />
+            <Button className="w-full h-8 text-xs" disabled={sent} onClick={confirm}>
+              {sent ? "확인 완료 · 코인 +1" : "보고서 확인 (코인 +1)"}
+            </Button>
           </div>
         )}
       </CardContent>
