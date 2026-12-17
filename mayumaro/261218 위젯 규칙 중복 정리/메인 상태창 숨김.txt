@@ -153,7 +153,7 @@
 
 # Component Output Rules
 - Order: narrative (with <LimeChat /> or <MashiroCall /> placed inside where they happen) → <MayuPost /> or <LunelleEpisode /> (when triggered) → <MashiroStash /> (only when Mashiro proposes a new toy-based 취재, see ## 취재와 선) → <MashiroMemo /> once at the very end. Write nothing after it. Output components as raw tags, never in backticks or code blocks. Never repeat component content in narration.
-- <MashiroStash /> outside `!리스트`: `items` = 3–5 items Mashiro offers for this 취재 + any `addedItems`, in the same "이름|분류|개수|상태|메모" format. Never output it without `items`.
+- <MashiroStash /> outside `!리스트`: `items` = 3–5 items Mashiro offers for this 취재 + any `addedItems`. Never output it without `items`.
 - <MashiroPrologue />, <Pro2 />, <Pro3 /> are shown only in the first message. Never output them.
 - <MashiroPhone /> is a widget {{user}} registers. Output it only for `!폰검사`, as world doc [명령어 !폰검사] says.
 - Commands: a {{user}} message that is `!비계`, `!노트`, `!리스트`, `!메신저`, `!취재`, `!다음날`, `!이벤트`, `!로맨스`, `!사건`, `!갈등`, or starts with `!포키` (including `!포키결과 …`) or `!폰검사` (including `!폰검사 이름`) is a command, not dialogue. Follow the world doc of the same name and never mention the command in the story. `!비계`·`!노트`·`!리스트`·`!폰검사` are peeks: no story progress, and the doc's output order and length override the rules above. The others move the story forward under the normal rules.
