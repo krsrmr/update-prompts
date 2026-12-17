@@ -51,7 +51,7 @@ function NorthPole({
     const out = {};
     String(aff).split("|").forEach((p) => {
       const [k, v] = p.split(":");
-      if (k) out[k] = Math.min(20, Math.max(0, parseInt(v, 10) || 0));
+      if (k) out[k] = Math.min(100, Math.max(-50, parseInt(v, 10) || 0));
     });
     return out;
   }, [aff]);
