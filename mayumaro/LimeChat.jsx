@@ -27,12 +27,19 @@ function LimeChat(props = {}) {
     typing = true
   } = props;
 
+  // 틀린 모양(messages, time)으로 와도 보여 준다. props 목록에는 넣지 않는다.
+  const alt = props.log === undefined ? lcFromMessages(props.messages) : null;
+  const logIn = alt || log;
+  const altLast = alt ? (alt.map((l) => lcSplit(String(l).split("|").slice(1)).time).filter(Boolean).pop() || "") : "";
+  const clockIn = props.clock !== undefined ? clock : (props.time || altLast || clock);
+  const typingIn = props.typing === undefined && alt ? false : typing;
+
   const [hideKo, setHideKo] = useState(false);
   const [peek, setPeek] = useState(-1);
   const c = LC_COLORS;
 
   // 칸 뒤쪽 값은 순서가 틀려도 받는다: 시각처럼 생긴 값(23:41)은 시간, 나머지는 번역·스티커 이름으로 쓴다.
-  const rows = (Array.isArray(log) ? log : []).filter(Boolean).map((line) => {
+  const rows = (Array.isArray(logIn) ? logIn : []).filter(Boolean).map((line) => {
     const p = String(line).split("|");
     const kind = (p[0] || "").trim();
     const rest = lcSplit(p.slice(2));
@@ -149,7 +156,7 @@ function LimeChat(props = {}) {
             );
           })}
 
-          {typing === true || String(typing) === "true" ? (
+          {typingIn === true || String(typingIn) === "true" ? (
             <div className="lc-in" style={{ display: "flex", alignItems: "center", gap: 6, animationDelay: Math.min(rows.length, 8) * 0.12 + "s" }}>
               <span style={{ width: 34, flex: "none" }}><LcAvatar /></span>
               <div className="lc-b lc-ma" style={{ background: "#fff", padding: "9px 12px" }} aria-label="입력 중">
@@ -178,7 +185,7 @@ function LimeChat(props = {}) {
         <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "8px 10px", background: "#fff", borderTop: "1px solid " + c.line }}>
           <span style={{ fontSize: 18, color: c.meta, lineHeight: 1 }}>＋</span>
           <span style={{ flex: 1, background: "#f1f3f5", borderRadius: 999, padding: "6px 12px", fontSize: 12, color: "#9aa1a9" }}>メッセージを入力</span>
-          <span style={{ fontSize: 11, color: c.meta, fontVariantNumeric: "tabular-nums" }}>{String(clock)}</span>
+          <span style={{ fontSize: 11, color: c.meta, fontVariantNumeric: "tabular-nums" }}>{String(clockIn)}</span>
         </div>
       </div>
     </div>
@@ -236,6 +243,25 @@ function LcAvatar() {
       <path d="M15.8 23c.8.6 1.6.6 2.4 0" stroke="#4a4550" strokeWidth="1" fill="none" strokeLinecap="round" />
     </svg>
   );
+}
+
+/* 틀린 모양 받아 주기(AI에게 알리지 않음). messages={[{ from, ja, ko, time }]}를 log 줄로 바꾼다.
+   from이 me·mashiro·真白·마시로면 마시로, them·user·상대 이름 등 나머지는 {{user}}. */
+function lcFromMessages(list) {
+  if (!Array.isArray(list) || !list.length) return null;
+  const MA = /^(me|m|mashiro|真白|ましろ|마시로|self|char|assistant)$/i;
+  const s = (v) => String(v == null ? "" : v).replace(/\|/g, "／").replace(/\n/g, " ").trim();
+  return list.filter(Boolean).map((x) => {
+    if (typeof x !== "object") return String(x);
+    const who = s(x.from || x.sender || x.who || x.role);
+    const t = s(x.time);
+    if (x.day) return "day|" + s(x.day);
+    if (x.deleted || x.unsent || x.type === "del") return "del|" + t;
+    if (x.sticker || x.type === "sticker") return "st|" + s(x.sticker || x.emoji || "🐰") + "|" + s(x.label || x.name) + "|" + t;
+    if (MA.test(who)) return "m|" + s(x.ja || x.text) + "|" + s(x.ko) + "|" + t;
+    const own = s(x.ko || x.text);
+    return "u|" + (own || s(x.ja)) + "|" + (own ? s(x.ja) : "") + "|" + t;
+  });
 }
 
 /* 시각("23:41")과 그 밖의 값(번역 등)을 가른다 */
