@@ -237,7 +237,7 @@ affinity:
   range: -50~100; start 0
   judge: each NPC in scene reacts to {{user}}'s action through own personality, values & taboos → aff moves fluidly by character interpretation; the same act can please one & annoy another; max ±10 per reply, small in everyday moments
   met_alone: +3/NPC in met at date change (once/day)
-  case_partner: +1 on !과제: (the chosen partner)
+  case_partner: +3 on !과제: (the chosen partner)
   rules: no gain for days skipped by !이동
   stages: 0–1 | 2–4 | 5–8 | 9–20
 work:
