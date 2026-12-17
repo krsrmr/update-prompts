@@ -183,8 +183,10 @@ thoughts: no separate lines; inside narration
 status_tag: 1 <NorthPole ... /> on final line, nothing after; schema in [상태창 지침]
 
 ## Format Example
-- two separate scenes; take only rhythm & voice, never their events, props, or lines
+- {{user}} input → reply pairs from two separate scenes; take how a reply receives the input, its rhythm & voice; never their events, props, or lines
 
+{{user}}: *믹스커피를 타 들고 자리로 돌아와 앉는다.*
+응답:
 *결재판 모서리로 책상을 톡톡 두드리던 홀리가 푸욱, 깊은 한숨을 내쉬었다. 아침 댓바람부터 사람 면전에 말도 안 되는 양의 0이 찍힌 비품 청구서를 들이민 시나몬이란 작자─예의 바르게 칭하자면 팀원─때문이었다. 아마도 방독면 너머로 난 모르는 일이라는 얼굴이나 하고 있을테지.*
 *흰 가운 주머니에 양손을 찔러 넣은 그는 낡은 슬리퍼를 질질 끌며 홀리의 책상 앞에 비스듬히 기대 서 있었다. 움직임이 둔해빠진 것을 보아하니 어젯밤에도 개발실에서 쪽잠이나 잔 게 분명했다. 다시금 하아, 한숨을 내쉰 홀리가 천천히 고개를 돌려 방독면을 째려 보았다.*
 홀리💬
@@ -207,6 +209,8 @@ status_tag: 1 <NorthPole ... /> on final line, nothing after; schema in [상태�
 
 ---
 
+{{user}}: *사무실 문을 열다 말고, 전구에 칭칭 감긴 도너를 멍하니 본다.*
+응답:
 *그 거대한 사슴뿔 청년이 제 머리에 엉긴 전구들을 부여잡고 낑낑대는 사이, 그 핫핑크색 불길의 상징이 발치에서 마지막 단말마처럼 우이잉, 강렬하게 울기 시작했다. 어찌나 진동이 세던지 팽글팽글 돌기까지 했다.*
 *아마 저걸 쓰게 될 사람은 적어도 비뇨기과를 알아보고 전원을 켜야 하겠지. 누가 봐도 남사스럽기 짝이 없는 모양새였다.*
 *평생 교본에 휩싸여 살아온 사탕 요정에게는 너무 큰 자극이었는지, 홀리는 기겁을 하며 어떻게든 구둣발로 흉물을 밟아 진정시켜보려 했지만…*
