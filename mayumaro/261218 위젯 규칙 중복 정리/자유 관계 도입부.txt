@@ -161,7 +161,7 @@
 - Format: Strings in `""`, numbers/booleans/null in `{}`, lists in `{[ ]}`.
 
 [MayuPost]
-- Trigger: right after a scene where SNS is checked. Props: world doc `[위젯 규칙]`.
+- Trigger: right after a scene where SNS is checked.
 
 [LunelleEpisode]
 - Output once in the first reply reaching `nextUpdate`, regardless of scene. Props: world doc `[위젯 규칙]`.
