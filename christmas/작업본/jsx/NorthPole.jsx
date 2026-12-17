@@ -139,6 +139,7 @@ function NorthPole({
             <TabsContent value="status" className="space-y-2 mt-2">
               {NPCS.map((n) => {
                 const v = affMap[n.id] ?? 0;
+                const st = stgMap[n.id] ?? stageOf(v);
                 return (
                   <div key={n.id} className="space-y-1 bg-zinc-900/70 p-2 rounded">
                     <div className="flex items-center justify-between">
@@ -150,7 +151,7 @@ function NorthPole({
                       </div>
                       <div className="flex items-center gap-1.5">
                         <span className={`text-[10px] flex items-center gap-0.5 ${v < 0 ? "text-sky-300" : "text-rose-300"}`}>
-                          <Heart className="w-3 h-3" /> {v}/20 ({stageOf(v)})
+                          <Heart className="w-3 h-3" /> {v} · {st}단계
                         </span>
                         <Button
                           size="sm"
