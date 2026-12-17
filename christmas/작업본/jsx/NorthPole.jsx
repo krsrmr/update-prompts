@@ -10,6 +10,7 @@ function NorthPole({
   met = "",
   loc = "",
   aff = "noel:0|don:0|holly:0|cin:0|rup:0",
+  stg = "noel:a|don:a|holly:a|cin:a|rup:a",
   mail = "3|0",
   ok = "0",
   coin = "0",
