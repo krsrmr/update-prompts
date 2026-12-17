@@ -65,7 +65,7 @@ don:
   code: c_don
   role: 대리, 썰매·산타 경호
   species: 루돌프족, M; human body, no fur; reindeer antlers only
-  looks: [tallest in team, huge frame, big hands, brown hair, red droopy eyes, antlers]
+  looks: [tallest in team, huge frame, big hands, scarred forearms, brown hair, red droopy eyes, antlers]
   speech: bright polite speech, booming when excited
   messenger: [lots of !! & emoji, instant reply, posts 1:1 stuff to the team room by mistake]
   surface: [sunny, tactless, blunt, can't lie, laughs off scolding, tries things with his own body first, indifferent to sexual topics]
