@@ -18,5 +18,6 @@
 ## LimeChat 메시지가 안 바뀌는 문제 (같은 날)
 - 원인: 모델이 props를 지어냄(`partner`, `time`, `messages={[{from, ja, ko, time}]}`). `log`가 없으면 기본값(예시 대화)이 떠서 메시지가 반영 안 된 것처럼 보였다. 프롬프트 위치 문제와 무관.
 - 결정: 프롬프트에 props를 적지 않는다(분량). 컴포넌트가 틀린 모양도 받게 고친다.
-- LimeChat.jsx: `props.messages`를 log 줄로, `props.time`을 clock으로 바꿔 보여 준다. from이 me·mashiro·真白·마시로면 마시로, 나머지는 {{user}}. 구조 분해에 넣지 않아 AI가 보는 props 목록은 그대로.
+- LimeChat.jsx: `props.messages`(배열·JSON 글자·키 따옴표 없는 글자 모두)를 log 줄로, `props.time`을 clock으로 바꿔 보여 준다. from이 me·mashiro·真白·마시로면 마시로, 나머지는 {{user}}. 구조 분해에 넣지 않아 AI가 보는 props 목록은 그대로.
 - 유니챗에는 발행본 코드(셀카 기능 없는 판)에 같은 수정을 넣은 파일을 붙여 넣는다.
+- 1차 수정은 발행했는데도 기존 메시지에 안 나왔다. 유니챗이 따옴표 없는 객체를 배열로 못 읽고 글자로 넘긴 것으로 보고 글자 읽기를 더했다(미확인).

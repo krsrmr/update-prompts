@@ -245,10 +245,40 @@ function LcAvatar() {
   );
 }
 
+/* messages가 배열이 아니라 글자로 와도 읽는다(키에 따옴표가 없는 { from: "me", ja: "…" } 모양 포함). */
+function lcToList(v) {
+  if (Array.isArray(v)) return v;
+  if (typeof v !== "string" || !v.trim()) return null;
+  let t = v.trim();
+  if (/^\{\s*\[/.test(t)) t = t.replace(/^\{\s*/, "").replace(/\s*\}$/, "");
+  try {
+    const j = JSON.parse(t);
+    if (Array.isArray(j)) return j;
+  } catch (e) {}
+  const out = [];
+  const chunk = /\{([^{}]*)\}/g;
+  const pair = /([A-Za-z_]\w*)\s*:\s*(?:"((?:[^"\\]|\\.)*)"|'((?:[^'\\]|\\.)*)'|(true|false))/g;
+  let m = chunk.exec(t);
+  while (m) {
+    const o = {};
+    pair.lastIndex = 0;
+    let q = pair.exec(m[1]);
+    while (q) {
+      const val = q[2] != null ? q[2] : q[3];
+      o[q[1]] = val != null ? val.replace(/\\(.)/g, "$1") : q[4] === "true";
+      q = pair.exec(m[1]);
+    }
+    if (Object.keys(o).length) out.push(o);
+    m = chunk.exec(t);
+  }
+  return out.length ? out : null;
+}
+
 /* 틀린 모양 받아 주기(AI에게 알리지 않음). messages={[{ from, ja, ko, time }]}를 log 줄로 바꾼다.
    from이 me·mashiro·真白·마시로면 마시로, them·user·상대 이름 등 나머지는 {{user}}. */
-function lcFromMessages(list) {
-  if (!Array.isArray(list) || !list.length) return null;
+function lcFromMessages(raw) {
+  const list = lcToList(raw);
+  if (!list || !list.length) return null;
   const MA = /^(me|m|mashiro|真白|ましろ|마시로|self|char|assistant)$/i;
   const s = (v) => String(v == null ? "" : v).replace(/\|/g, "／").replace(/\n/g, " ").trim();
   return list.filter(Boolean).map((x) => {
