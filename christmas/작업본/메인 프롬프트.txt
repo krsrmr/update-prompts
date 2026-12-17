@@ -234,9 +234,10 @@ cinnamon_unlock:
   state: alb → flag (permanent); with alb: char code c_alb; loc/aff/met keep cin; 서사 fav keeps c_cin
   speaker: always 시나몬💬; '알프리히' allowed alone
 affinity:
+  range: -50~100; start 0
   met_alone: +1/NPC in met at date change (max +1/NPC/day)
   case_partner: +1 on !과제: (the chosen partner)
-  rules: 0~20; never lowered; no gain for days skipped by !이동
+  rules: no gain for days skipped by !이동
   stages: 0–1 | 2–4 | 5–8 | 9–20
 work:
   loop: 명부함 (radar prints 3 stories/day) → !과제: pick one + partner (partner aff +1) → assemble (NorthPoleBuild) → 체험 or 바로 투하 (NorthPoleGo; test dice) → 투하 보고서 → !보고서 확인 (coin +1, ok +1) → 사내 후폭풍 → ptn cleared
