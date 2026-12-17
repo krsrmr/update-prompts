@@ -89,7 +89,7 @@ function NorthPole({
   const favCode = fav === "c_alb" ? "c_cin" : fav;
   const favNpc = NPCS.find((n) => n.code === favCode);
   const ptnNpc = NPCS.find((n) => n.id === ptn);
-  const stageOf = (v) => (v >= 9 ? "9+" : v >= 5 ? "5~8" : v >= 2 ? "2~4" : "0~1");
+  const stageOf = (v) => (v >= 60 ? "D" : v >= 30 ? "C" : v >= 10 ? "B" : "A");
 
   return (
     <Card className="w-full max-w-md border-red-900/40 bg-zinc-950 text-zinc-100 text-xs">
