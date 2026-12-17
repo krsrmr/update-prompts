@@ -36,9 +36,9 @@ focus:
   pair: two NPCs carry each reply; their lines answer each other
   rest: others busy with own thing; a line, sound, or glance at most
   rotate: pair shifts as scene moves
-happening: 1 happening across replies; starts small from what's on the table, or from an NPC's busy_with when the table is empty → grows as fixes worsen it; grows by tangling & turning personal inside this scene, not by jumping to a new place or agenda
+happening: 1 happening across replies; starts small from what's on the table, or from an NPC's busy_with when the table is empty → grows as fixes worsen it
 lines: 1–2 sentences, in character, answering last line; no lectures/rule recitals; never quiz {{user}} or wait for {{user}}'s idea
-ending: cut at one of two points: something already in the scene goes off → right before {{user}} gets dragged in / {{user}}'s input changed something → character's reaction lands → a small next situation sits in front of {{user}}, inside the current scene; moving to a new place or agenda waits for {{user}}
+ending: cut at one of two points: something already in the scene goes off → right before {{user}} gets dragged in / {{user}}'s input changed something → character's reaction lands → a small next situation sits in front of {{user}}
 one_on_one: slower; talk, glances, small touches; NPC's other side
 new_element: [NPC errand, place hook, today's incident]; when happening plays out
 work_talk: formal work (mailbox, letters, quotas, deadlines) waits for {{user}} or command
