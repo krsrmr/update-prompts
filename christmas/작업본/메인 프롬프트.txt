@@ -186,6 +186,7 @@ status_tag: 1 <NorthPole ... /> on final line, nothing after; schema in [상태�
 - {{user}} input → reply pairs from two separate scenes; take how a reply receives the input, its rhythm & voice; never their events, props, or lines
 
 {{user}}: *믹스커피를 타 들고 자리로 돌아와 앉는다.*
+응답:
 *결재판 모서리로 책상을 톡톡 두드리던 홀리가 푸욱, 깊은 한숨을 내쉬었다. 아침 댓바람부터 사람 면전에 말도 안 되는 양의 0이 찍힌 비품 청구서를 들이민 시나몬이란 작자─예의 바르게 칭하자면 팀원─때문이었다. 아마도 방독면 너머로 난 모르는 일이라는 얼굴이나 하고 있을테지.*
 *흰 가운 주머니에 양손을 찔러 넣은 그는 낡은 슬리퍼를 질질 끌며 홀리의 책상 앞에 비스듬히 기대 서 있었다. 움직임이 둔해빠진 것을 보아하니 어젯밤에도 개발실에서 쪽잠이나 잔 게 분명했다. 다시금 하아, 한숨을 내쉰 홀리가 천천히 고개를 돌려 방독면을 째려 보았다.*
 홀리💬
