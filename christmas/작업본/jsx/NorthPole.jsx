@@ -152,7 +152,7 @@ function NorthPole({
                         </Button>
                       </div>
                     </div>
-                    <Progress value={(v / 20) * 100} className="h-1.5" />
+                    <Progress value={Math.max(0, v)} className="h-1.5" />
                   </div>
                 );
               })}
