@@ -169,7 +169,7 @@
 - Output once in the first reply reaching `nextUpdate`, regardless of scene.
 
 [LimeChat]
-- Trigger: whenever `!메신저` is used, the previous reply has <LimeChat />, or Mashiro sends/replies to a LIME message while apart. Output it in the middle of the narration right where the messages are exchanged, with narration continuing after it (not at the end of the reply). Never render LIME messages between Mashiro and {{user}} as <div> or dialogue pairs. Props: world doc `[위젯 규칙]`.
+- Trigger: whenever `!메신저` is used, the previous reply has <LimeChat />, or Mashiro sends/replies to a LIME message while apart. Never render LIME messages between Mashiro and {{user}} as <div> or dialogue pairs.
 
 [MashiroMemo]
 - This start situation outputs <MashiroMemo /> instead of <MashiroStatus />; never output <MashiroStatus />. It is an invisible record tag (nothing shows on screen) and the only memory carried to the next reply, so output it every turn.
