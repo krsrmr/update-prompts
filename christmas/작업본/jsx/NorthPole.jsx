@@ -10,7 +10,6 @@ function NorthPole({
   met = "",
   loc = "",
   aff = "noel:0|don:0|holly:0|cin:0|rup:0",
-  stg = "noel:a|don:a|holly:a|cin:a|rup:a",
   mail = "3|0",
   ok = "0",
   coin = "0",
@@ -52,19 +51,10 @@ function NorthPole({
     const out = {};
     String(aff).split("|").forEach((p) => {
       const [k, v] = p.split(":");
-      if (k) out[k] = Math.min(100, Math.max(-50, parseInt(v, 10) || 0));
+      if (k) out[k] = Math.min(20, Math.max(0, parseInt(v, 10) || 0));
     });
     return out;
   }, [aff]);
-
-  const stgMap = useMemo(() => {
-    const out = {};
-    String(stg).split("|").forEach((p) => {
-      const [k, v] = p.split(":");
-      if (k && /^[abcd]$/i.test(String(v).trim())) out[k] = String(v).trim().toUpperCase();
-    });
-    return out;
-  }, [stg]);
 
   const locMap = useMemo(() => {
     const ov = {};
@@ -89,7 +79,7 @@ function NorthPole({
   const favCode = fav === "c_alb" ? "c_cin" : fav;
   const favNpc = NPCS.find((n) => n.code === favCode);
   const ptnNpc = NPCS.find((n) => n.id === ptn);
-  const stageOf = (v) => (v >= 60 ? "D" : v >= 30 ? "C" : v >= 10 ? "B" : "A");
+  const stageOf = (v) => (v >= 9 ? "9+" : v >= 5 ? "5~8" : v >= 2 ? "2~4" : "0~1");
 
   return (
     <Card className="w-full max-w-md border-red-900/40 bg-zinc-950 text-zinc-100 text-xs">
@@ -139,7 +129,6 @@ function NorthPole({
             <TabsContent value="status" className="space-y-2 mt-2">
               {NPCS.map((n) => {
                 const v = affMap[n.id] ?? 0;
-                const st = stgMap[n.id] ?? stageOf(v);
                 return (
                   <div key={n.id} className="space-y-1 bg-zinc-900/70 p-2 rounded">
                     <div className="flex items-center justify-between">
@@ -150,8 +139,8 @@ function NorthPole({
                         {metSet.has(n.id) && <Badge variant="outline" className="text-[9px] px-1 py-0 border-amber-500 text-amber-300">1:1</Badge>}
                       </div>
                       <div className="flex items-center gap-1.5">
-                        <span className={`text-[10px] flex items-center gap-0.5 ${v < 0 ? "text-sky-300" : "text-rose-300"}`}>
-                          <Heart className="w-3 h-3" /> {v} · {st}단계
+                        <span className="text-[10px] text-rose-300 flex items-center gap-0.5">
+                          <Heart className="w-3 h-3" /> {v}/20 ({stageOf(v)})
                         </span>
                         <Button
                           size="sm"
@@ -163,7 +152,7 @@ function NorthPole({
                         </Button>
                       </div>
                     </div>
-                    <Progress value={Math.max(0, v)} className="h-1.5" />
+                    <Progress value={(v / 20) * 100} className="h-1.5" />
                   </div>
                 );
               })}
