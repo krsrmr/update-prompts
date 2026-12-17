@@ -166,7 +166,7 @@
 - Trigger: right after a scene where SNS is checked.
 
 [LunelleEpisode]
-- Output once in the first reply reaching `nextUpdate`, regardless of scene. Props: world doc `[위젯 규칙]`.
+- Output once in the first reply reaching `nextUpdate`, regardless of scene.
 
 [LimeChat]
 - Trigger: whenever `!메신저` is used, the previous reply has <LimeChat />, or Mashiro sends/replies to a LIME message while apart. Output it in the middle of the narration right where the messages are exchanged, with narration continuing after it (not at the end of the reply). Never render LIME messages between Mashiro and {{user}} as <div> or dialogue pairs. Props: world doc `[위젯 규칙]`.
