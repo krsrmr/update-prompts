@@ -77,7 +77,7 @@ function NorthPoleMail({
       [
         ...head(),
         `!과제: 보고서 ${cur.no} | ${label(cur)} | 담당: ${partner.name}`,
-        `[OOC: 이 건을 맡는다. 상태창 mail의 | 뒤에 이 번호(${cur.no})를 붙인다. 0이면 그 번호로 바꾼다. ptn="${partner.id}", ${partner.name} aff +3.]`,
+        `[OOC: 이 건을 맡는다. 상태창 mail의 | 뒤에 이 번호(${cur.no})를 붙인다. 0이면 그 번호로 바꾼다. ptn="${partner.id}", ${partner.name} aff +3, 단계가 넘어가면 stg도 올린다.]`,
         `[OOC: 명부함이 레이더 수집 사연을 출력한다. 사연은 사연 카드 NorthPoleStory로 출력한다. 대상의 속마음을 1인칭 라디오 사연으로 변환한 글에 수집된 증거 조각이 끼어든다. 이름(새로 지음)·성인·신분·성격·고민이 드러나게, 웃기게. 곤란 지수 ${cur.lv}%, 감지 시각 ${cur.at}. 쓰는 법과 칸은 [보고서판] 문서를 따른다.]`,
         "[OOC: 카드 뒤에는 끝맺는 지문 한 문단만 쓴다. 인물 리액션과 조립대는 이 응답에 넣지 않는다.]",
       ].join("\n")
