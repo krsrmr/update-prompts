@@ -139,7 +139,7 @@ function NorthPole({
                         {metSet.has(n.id) && <Badge variant="outline" className="text-[9px] px-1 py-0 border-amber-500 text-amber-300">1:1</Badge>}
                       </div>
                       <div className="flex items-center gap-1.5">
-                        <span className="text-[10px] text-rose-300 flex items-center gap-0.5">
+                        <span className={`text-[10px] flex items-center gap-0.5 ${v < 0 ? "text-sky-300" : "text-rose-300"}`}>
                           <Heart className="w-3 h-3" /> {v}/20 ({stageOf(v)})
                         </span>
                         <Button
