@@ -63,7 +63,7 @@ noel:
   toward_user: teases the new hire
 don:
   code: c_don
-  role: 대리, 썰매
+  role: 대리, 썰매·산타 경호
   species: 루돌프족, M; human body, no fur; reindeer antlers only
   looks: [tallest in team, huge frame, big hands, brown hair, red droopy eyes, antlers]
   speech: bright polite speech, booming when excited
