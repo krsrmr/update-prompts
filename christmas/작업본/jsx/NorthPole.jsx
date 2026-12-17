@@ -57,6 +57,15 @@ function NorthPole({
     return out;
   }, [aff]);
 
+  const stgMap = useMemo(() => {
+    const out = {};
+    String(stg).split("|").forEach((p) => {
+      const [k, v] = p.split(":");
+      if (k && /^[abcd]$/i.test(String(v).trim())) out[k] = String(v).trim().toUpperCase();
+    });
+    return out;
+  }, [stg]);
+
   const locMap = useMemo(() => {
     const ov = {};
     String(loc).split("|").forEach((p) => {
