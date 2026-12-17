@@ -91,9 +91,13 @@ function NorthPole({
           <Badge variant="destructive" className="text-[10px] px-1.5 py-0">{yr}년차 {date}</Badge>
           <span className="flex items-center gap-0.5 text-zinc-300"><Clock className="w-3 h-3" /> {time}</span>
           <span className="flex items-center gap-0.5 text-amber-300"><MapPin className="w-3 h-3" /> {PLACES[here] || here}</span>
-          {ptnNpc && (
+          {ptnNpc ? (
             <Badge variant="outline" className="text-[10px] px-1.5 py-0 border-zinc-700 text-zinc-300">
               과제 중 · {ptnNpc.name}
+            </Badge>
+          ) : (
+            <Badge variant="outline" className="text-[10px] px-1.5 py-0 border-zinc-700 text-zinc-400">
+              일상
             </Badge>
           )}
           {mode === "서사" && favNpc && (
