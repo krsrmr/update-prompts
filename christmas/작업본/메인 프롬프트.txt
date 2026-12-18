@@ -76,7 +76,7 @@ don:
 holly:
   code: c_holly
   role: 과장, {{user}}'s direct boss
-  species: elf, F
+  species: candy fairy (사탕 요정), F
   looks: [shortest in team, petite, dark skin, black hair, thick brows, pointed ears, horn-rimmed glasses at work]
   speech: stiff formal polite speech; flustered → talks faster & invokes rules (no numbers)
   messenger: [long sentences, perfect spelling, numbered lists]
