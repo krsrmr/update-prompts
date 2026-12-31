@@ -57,8 +57,9 @@ function MashiroStatus({ me = "{{user_avatar}}", ...p } = {}) {
   msEffect(() => {
     if (!on) return undefined;
     const f = (e) => { if (e.key === "Escape") close(); };
-    document.addEventListener("keydown", f);
-    return () => document.removeEventListener("keydown", f);
+    const doc = rootRef.current && rootRef.current.ownerDocument;
+    try { doc.addEventListener("keydown", f); } catch (e) { return undefined; }
+    return () => { try { doc.removeEventListener("keydown", f); } catch (e) { /* 이미 없어짐 */ } };
   }, [on]);
 
   const d = msData(p, me);
@@ -274,7 +275,8 @@ function msRef(v) { return (msHook("useRef") || useRef)(v); }
 function msAt(x, y, w, h) { return { position: "absolute", left: x, top: y, width: w, height: h }; }
 function msU(n) { return (MS_ART[n] || MS_ART.x7)[0]; }
 function msSZ(n) { const a = MS_ART[n] || MS_ART.x7; return [a[1], a[2]]; }
-function msCalm() { return typeof window !== "undefined" && window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches; }
+// 유니챗은 window·document를 대역으로 바꿔 놓는다. 대역으로 브라우저 기능을 부르면 "Illegal invocation" 오류가 나서, 진짜 쪽(globalThis, 화면에 그려진 요소의 ownerDocument)으로 부르고 안 되면 넘어간다.
+function msCalm() { try { return !!globalThis.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { return false; } }
 
 function MsI({ n, x, y, s = 1, c, st }) {
   const z = msSZ(n);
@@ -314,7 +316,7 @@ function MsTick({ t, c, st, sp = 30 }) {
     let live = true;
     const f = () => { const a = o.current, b = m.current; if (!live || !a || !b) return; setW(b.offsetWidth > a.clientWidth + 1 ? b.offsetWidth : 0); };
     f();
-    if (typeof document !== "undefined" && document.fonts && document.fonts.ready) document.fonts.ready.then(f);
+    try { o.current.ownerDocument.fonts.ready.then(f); } catch (e) { /* 아래 타이머가 다시 잰다 */ }
     const t2 = setTimeout(f, 800);
     return () => { live = false; clearTimeout(t2); };
   }, [t]);
