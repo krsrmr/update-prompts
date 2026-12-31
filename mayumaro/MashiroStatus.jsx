@@ -3,12 +3,12 @@
 // ▸ 화면: 방(도트 마시로) 위에 HUD·달력·시계·간판, 말풍선, 말 걸기, 원형 메뉴(상태·약속·명령어), 카세트, 이번 화 제목.
 // ▸ 처음에는 접힌 띠로 뜬다(defaultOpen이 true면 펼친 채). researching·nsfw 중 하나라도 true면 시간·장소만 있는 작은 칸으로 뜬다.
 // ▸ 폭 560px 이상이면 PC 배치(640px 기준, 최대 720px), 좁으면 휴대폰 배치(380px 기준, 더 좁으면 통째로 축소).
-// ▸ 숨은 기능: 의자에 앉은 도트 마시로를 빠르게 5번 누르면 비밀 창(관계 단계 명판·취재 봉투·TMI·최근 취재 메모)이 열린다.
+// ▸ 숨은 기능: 의자에 앉은 도트 마시로를 빠르게 5번 누르면 비밀 창(모델 단계 명판·취재 봉투·TMI·최근 취재 메모)이 열린다.
 // ▸ 새 값 4개(기능마다 로어북 문서 하나, 유저가 끄면 AI가 안 쓰고 칸이 사라진다). 등록할 때 기본값은 빈칸("")으로 둔다.
 //   title="이번 화 제목" / promises="약속|done\n약속" (지킨 약속은 |done, 도장이 찍힌다)
 //   bgm="곡명|아티스트|한마디" / line="말 걸기의 대사"(45자 안팎이면 휴대폰에서도 세 줄 안에 들어간다)
 //   tmi="마시로가 {{user}} 모르게 한 일 한 줄"(30자 이내, 비밀 창 메모지). 비면 "오늘은 아무 일도 없었다. (아마)"
-// ▸ 숨은 값(phase, nextUpdate, rejected, addedItems)은 화면에 안 쓴다. phase는 비공개 창에만.
+// ▸ 숨은 값(phase, nextUpdate, rejected, addedItems)은 화면에 안 쓴다. phase는 비밀 창 명판에만(취재 0회일 때의 이름, 5면 이름 뒤에 ?).
 // ▸ 큰 그림(방·밤 덧칠·스탠드 빛·반신·도트 마시로)은 사이트(mayumaro.vercel.app/img/status/)에서 불러온다. 작은 부품은 이 코드 안에 들어 있다.
 // ▸ 명령어 창은 기존 MS_CMDS 문구 그대로. 보내기를 누르면 sendMessage로 보낸다(필요 기능: sendMessage). 안 되면 복사한다.
 
@@ -560,19 +560,19 @@ function MsCmd({ x, y, close }) {
     </MsB>
   </MsWin>;
 }
-// 비밀 창: 위 명판에 관계 단계, 서랍 속 왼쪽에 취재 봉투, 오른쪽 메모지에 TMI, 앞판에 최근 취재 메모(= 지금 그리는 화의 재료, 새 화가 올라가면 비워짐)
-// 명판 이름은 취재 1회부터 횟수로 정하고(1~2 첫 취재 / 3~6 단골 모델 / 7~12 전속 모델 / 13~ 원고 공범), 5단계면 뒤에 …?를 붙인다.
-function msPhName(d) {
-  if (d.count <= 0) return MS_PHASE[d.phase] || "";
-  const n = d.count <= 2 ? "첫 취재" : d.count <= 6 ? "단골 모델" : d.count <= 12 ? "전속 모델" : "원고 공범";
-  return n + (d.phase >= 5 ? "…?" : "");
+// 비밀 창: 위 명판에 모델 단계(번호 + 이름), 서랍 속 왼쪽에 취재 봉투, 오른쪽 메모지에 TMI, 앞판에 최근 취재 메모(= 지금 그리는 화의 재료, 새 화가 올라가면 비워짐)
+// 명판 번호는 이름 순서를 따른다: 1 들킴 / 2 그림 허락 / 3 모델 승낙 / 4 첫 취재(취재 1~2회) / 5 단골 모델(3~6) / 6 전속 모델(7~12) / 7 원고 공범(13~)
+// 취재 0회일 때만 phase로 1~4를 고르고, 1회부터는 phase와 상관없이 횟수로 정한다. 자각(phase 5)은 번호를 올리지 않고 이름 뒤에 ?만 붙인다.
+function msModel(d) {
+  const c = d.count, n = c >= 13 ? 7 : c >= 7 ? 6 : c >= 3 ? 5 : c >= 1 ? 4 : Math.max(1, Math.min(4, Math.floor(d.phase)));
+  return { n, name: MS_MODEL[n] + (d.phase >= 5 ? "?" : "") };
 }
 function MsSecret({ d, x, y, close }) {
-  const n = Math.min(d.count, 12), over = d.count >= 13;
+  const n = Math.min(d.count, 12), over = d.count >= 13, mdl = msModel(d);
   const env = (q, i, k) => <MsI key={k + i} n={"env" + (i % 4)} x={q[0]} y={q[1]} c="env" st={{ animationDelay: 0.08 + Math.min(i, 12) * 0.04 + "s" }} />;
   const tm = d.tmi || "오늘은 아무 일도 없었다. (아마)", tl = [...tm].length;
   return <MsWin c="ws" p="s" t="비밀" x={x} y={y} w={356} h={248} close={close}>
-    <div className="sph"><MsF b="iny" k={6} /><em>{d.phase}</em><b>{msPhName(d)}</b></div>
+    <div className="sph"><MsF b="iny" k={6} /><em>{mdl.n}</em><b>{mdl.name}</b></div>
     <MsI n="sd_in" x={16} y={54} />
     {MS_ENV.slice(0, n).map((q, i) => env(q, i, "e"))}
     {over ? MS_ENV_OVER.filter((q) => q[1] <= 150).map((q, i) => env(q, i + 1, "o")) : null}
@@ -685,7 +685,7 @@ const MS_HALF = { base: "half-base.webp", joy: "half-base.webp", smile: "half-ba
 // 작은 얼굴(왼쪽 위·상태 창·접은 띠)도 같은 표정을 쓴다. 눈 뜬 얼굴만 깜빡인다.
 const MS_FACE = { base: "me_shy", joy: "me_joy", smile: "me_smile", panic: "me_panic", cry: "me_cry", shy: "me_blush" };
 const MS_BLINK = { base: 1, panic: 1, shy: 1 };
-const MS_PHASE = ["", "들킴", "그림 허락", "모델 승낙", "첫 취재", "자각"];
+const MS_MODEL = ["", "들킴", "그림 허락", "모델 승낙", "첫 취재", "단골 모델", "전속 모델", "원고 공범"];
 // 비밀 창 봉투 자리: 12통까지 하나씩 쌓이고, 13회부터는 넘친 모습으로 고정
 const MS_ENV = [[26, 150], [47, 151], [68, 150], [89, 151], [36, 138], [57, 139], [78, 138], [99, 139], [46, 126], [67, 127], [24, 138], [56, 114]];
 const MS_ENV_OVER = [[30, 104], [74, 102], [41, 92], [63, 90], [52, 78], [86, 116], [136, 158], [108, 161]];
