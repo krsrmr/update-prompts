@@ -6,7 +6,7 @@
 // ▸ 폭 560px 이상이면 PC 배치(640px 기준, 최대 720px), 좁으면 휴대폰 배치(380px 기준, 더 좁으면 통째로 축소).
 // ▸ 숨은 기능: 의자에 앉은 도트 마시로를 빠르게 5번 누르면 비밀 창(칭호·취재 봉투 서랍·TMI·이번 화 재료)이 열린다.
 // ▸ 새 값 6개(기능마다 로어북 문서 하나, 유저가 끄면 AI가 안 쓰고 칸이 사라진다). 등록할 때 기본값은 빈칸("")으로 둔다.
-//   title="이번 화 제목" / promises="약속|done\n약속" (지킨 약속은 |done, 도장이 찍힌다)
+//   title="지금 장면의 제목" / turn={42} (제목 옆 "제42화"의 숫자. 비우면 연재 화수) / promises="약속|done\n약속" (지킨 약속은 |done, 도장이 찍힌다)
 //   bgm="곡명|아티스트|한마디" / line="말 걸기의 대사"
 //   tmi="마시로가 {{user}} 모르게 한 일 한 줄"(30자 이내) / scene="직전 장면에서 둘 사이에 있었던 일 한 줄"(25자 이내, 서사 창 '최근의 둘')
 // ▸ me는 지금 페르소나의 프로필 사진(유니챗이 채운다). AI가 쓰는 값이 아니다. 사진이 없으면 실루엣이 보인다.
@@ -249,7 +249,7 @@ function msData(p, me) {
     location: String(v("location", "덴노지 맨션")),
     si, steps, tag: ["구상중", "취재중", "작화중", "마감중", "마감 끝"][si],
     pose: si === 0 ? "think" : si === 1 ? "empty" : si === 2 ? "draw" : "sleep",
-    ep: String(v("episode", 26)), prog, done: prog >= 100 ? 14 : Math.floor((prog * 14) / 100),
+    ep: String(v("episode", 26)), no: (String(v("turn", "")).match(/\d+/) || [String(v("episode", 26))])[0], prog, done: prog >= 100 ? 14 : Math.floor((prog * 14) / 100),
     dl: msDday(v("deadline", 3)), rs: msDday(v("research", 2)),
     bub: String(v("bubble", "펜선|+3P")).split("|"),
     mFace: msKao(v("mashiroFace", "(╥﹏╥)φ")), expr, face: MS_FACE[expr],
@@ -445,10 +445,10 @@ function MsHudR({ d, x, c }) {
   </div>;
 }
 function MsTtl({ d, x, y, w }) {
-  const k = Math.max(16, [...d.ep].length * 8 + 8);
+  const k = Math.max(16, [...d.no].length * 8 + 8);
   return <div className="ttl" style={msAt(x, y, w, 34)}>
     <MsC n="ttl" r={40} />
-    <div className="ept">{[["제", 16], [d.ep, k], ["화", 16]].map((q, i) => <span key={i} style={{ width: q[1], color: i === 1 ? "#d02560" : undefined }}><MsC n="t16" r={4} /><b>{q[0]}</b></span>)}</div>
+    <div className="ept">{[["제", 16], [d.no, k], ["화", 16]].map((q, i) => <span key={i} style={{ width: q[1], color: i === 1 ? "#d02560" : undefined }}><MsC n="t16" r={4} /><b>{q[0]}</b></span>)}</div>
     <MsTick t={d.title} c="ce tt" st={{ position: "absolute", left: 47 + k + 33, right: 12, top: 3, height: 24, "--f": "8px" }} sp={34} />
   </div>;
 }
@@ -753,7 +753,7 @@ function MsBar({ d, W, pc, z, go }) {
   const pill = (n, t, c, x, w) => <span key={n} className={"pil" + (t.length > 4 && w < 60 ? " tt" : "")} style={{ ...msAt(x, 25, w, 24), color: c, gap: t.length > 3 ? 3 : 5 }}><MsI n={n} /><b className="f12">{t}</b></span>;
   const chips = [d.dl && ["mi_clock", d.dl, "#c62d5f"], d.rs && ["mi_cam", d.rs, "#17637d"]].filter(Boolean);
   return <button type="button" className="gs bar" style={{ width: W, height: (d.title ? 26 : 0) + 59, zoom: z }} onClick={go} aria-label="상태창 펼치기">
-    {d.title ? <span style={msAt(8, 0, W - 16, 26)}><MsC n="stp" r={36} /><MsX x={1} y={2} w={65} c="f12 epn"><MsEp ep={d.ep} /></MsX><MsTick t={d.title} c="f12 ce" sp={34} st={{ ...msAt(80, 2, W - 16 - 86, 24), "--f": "8px" }} /></span> : null}
+    {d.title ? <span style={msAt(8, 0, W - 16, 26)}><MsC n="stp" r={36} /><MsX x={1} y={2} w={65} c="f12 epn"><MsEp ep={d.no} /></MsX><MsTick t={d.title} c="f12 ce" sp={34} st={{ ...msAt(80, 2, W - 16 - 86, 24), "--f": "8px" }} /></span> : null}
     <span style={msAt(0, d.title ? 26 : 0, W, 59)}>
       <MsC n={pc ? "bar_p" : "bar_m"} r={64} />
       <span className="bfc" style={msAt(9, 9, 34, 34)}><MsMe d={d} x={-1} y={-1} /></span>
