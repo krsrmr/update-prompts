@@ -15,18 +15,18 @@
 // ▸ 명령어 창의 보내기를 누르면 sendMessage로 보낸다(필요 기능: sendMessage). 안 되면 복사한다.
 
 function MashiroStatus({ me = "{{user_avatar}}", ...p } = {}) {
-  const rootRef = useRef(null);
-  const tm = useRef(null);
-  const tapRef = useRef({ n: 0, t: 0 });
-  const [width, setWidth] = useState(380);
-  const [open, setOpen] = useState(msBool(p.defaultOpen));
-  const [on, setOn] = useState(null);
-  const [lv, setLv] = useState(false);
-  const [md, setMd] = useState(false);
-  const [intro, setIntro] = useState(true);
-  const [hop, setHop] = useState(0);
+  const rootRef = msRef(null);
+  const tm = msRef(null);
+  const tapRef = msRef({ n: 0, t: 0 });
+  const [width, setWidth] = msState(380);
+  const [open, setOpen] = msState(msBool(p.defaultOpen));
+  const [on, setOn] = msState(null);
+  const [lv, setLv] = msState(false);
+  const [md, setMd] = msState(false);
+  const [intro, setIntro] = msState(true);
+  const [hop, setHop] = msState(0);
 
-  useEffect(() => {
+  msEffect(() => {
     const update = () => { if (rootRef.current) setWidth(rootRef.current.clientWidth || 380); };
     update();
     if (typeof ResizeObserver !== "undefined" && rootRef.current) {
@@ -36,8 +36,8 @@ function MashiroStatus({ me = "{{user_avatar}}", ...p } = {}) {
     }
     return undefined;
   }, []);
-  useEffect(() => () => clearTimeout(tm.current), []);
-  useEffect(() => {
+  msEffect(() => () => clearTimeout(tm.current), []);
+  msEffect(() => {
     if (!open) return undefined;
     setIntro(true);
     const t = setTimeout(() => setIntro(false), 1700);
@@ -54,7 +54,7 @@ function MashiroStatus({ me = "{{user_avatar}}", ...p } = {}) {
     if (on === k) return close();
     setOn(k);
   };
-  useEffect(() => {
+  msEffect(() => {
     if (!on) return undefined;
     const f = (e) => { if (e.key === "Escape") close(); };
     document.addEventListener("keydown", f);
@@ -264,6 +264,11 @@ function msData(p, me) {
   };
 }
 
+// 훅은 React에서 직접 꺼내 쓴다(유니챗이 훅을 안 넣어 주면 "useRef is not defined" 오류가 난다). React에 없으면 유니챗이 넣어 준 것을 쓴다.
+function msHook(n) { return typeof React !== "undefined" && React ? React[n] : null; }
+function msState(v) { return (msHook("useState") || useState)(v); }
+function msEffect(f, a) { return (msHook("useEffect") || useEffect)(f, a); }
+function msRef(v) { return (msHook("useRef") || useRef)(v); }
 /* ───────── 부품 ───────── */
 
 function msAt(x, y, w, h) { return { position: "absolute", left: x, top: y, width: w, height: h }; }
@@ -303,9 +308,9 @@ function MsClose({ x, y, on, k }) {
 }
 // 칸보다 긴 글은 옆으로 흘러간다
 function MsTick({ t, c, st, sp = 30 }) {
-  const o = useRef(null), m = useRef(null);
-  const [w, setW] = useState(0);
-  useEffect(() => {
+  const o = msRef(null), m = msRef(null);
+  const [w, setW] = msState(0);
+  msEffect(() => {
     let live = true;
     const f = () => { const a = o.current, b = m.current; if (!live || !a || !b) return; setW(b.offsetWidth > a.clientWidth + 1 ? b.offsetWidth : 0); };
     f();
@@ -320,8 +325,8 @@ function MsTick({ t, c, st, sp = 30 }) {
   </span>;
 }
 function msUseCount(to, ms) {
-  const [v, s] = useState(msCalm() ? to : 0);
-  useEffect(() => {
+  const [v, s] = msState(msCalm() ? to : 0);
+  msEffect(() => {
     if (msCalm()) { s(to); return undefined; }
     let i = 0; const n = 16;
     const t = setInterval(() => { i++; s(Math.round((to * i) / n)); if (i >= n) clearInterval(t); }, ms / n);
@@ -330,8 +335,8 @@ function msUseCount(to, ms) {
   return v;
 }
 function MsType({ t, full, done }) {
-  const [n, s] = useState(msCalm() ? t.length : 0);
-  useEffect(() => {
+  const [n, s] = msState(msCalm() ? t.length : 0);
+  msEffect(() => {
     if (full || n >= t.length) { if (done) done(); return undefined; }
     const k = setTimeout(() => s(n + 1), /[…,.?!]/.test(t[n - 1] || "") ? 120 : 38);
     return () => clearTimeout(k);
@@ -479,7 +484,7 @@ function MsPerson({ d, me, x, y }) {
 }
 function MsStatusWin({ d, x, y, close }) {
   const pct = msUseCount(d.prog, 900);
-  const [cf, setCf] = useState(false);
+  const [cf, setCf] = msState(false);
   const n = [...d.plan.text].length, td = d.todos.slice(0, 4), g = td.length > 3 ? 4 : 9;
   // 마시멜로가 서 있는 원고. 이름표와 퍼센트는 마시멜로를 비켜 선다
   const mx = 14 + Math.min(d.done, 13) * 23, tx = d.done < 4 ? mx + 32 : 17;
@@ -519,7 +524,7 @@ function MsBgm({ d, x, y, close }) {
 }
 function MsStickers({ d, x, y, close }) {
   const got = MS_STK.map((t) => !!t[2](d));
-  const [sel, setSel] = useState(Math.max(0, got.lastIndexOf(true)));
+  const [sel, setSel] = msState(Math.max(0, got.lastIndexOf(true)));
   const t = MS_STK[sel], ok = got[sel], n = got.filter(Boolean).length;
   return <MsWin c="p" t="둘의 스티커" x={x} y={y} h={136} close={close}>
     {MS_STK.map((q, i) => <button key={q[0]} type="button" className="skr" style={{ ...msAt(13 + i * 42, 19, 36, 36), animationDelay: 0.08 + i * 0.04 + "s" }} onClick={() => setSel(i)} aria-label={got[i] || q[4] ? q[1] : "아직 비밀인 스티커"} aria-pressed={i === sel}>
@@ -554,9 +559,9 @@ function MsProm({ d, x, y, close }) {
   </>;
 }
 function MsCmd({ x, y, close }) {
-  const [sel, setSel] = useState(3);
-  const [sent, setSent] = useState(null);
-  useEffect(() => { if (!sent) return undefined; const t = setTimeout(() => setSent(null), 2400); return () => clearTimeout(t); }, [sent]);
+  const [sel, setSel] = msState(3);
+  const [sent, setSent] = msState(null);
+  msEffect(() => { if (!sent) return undefined; const t = setTimeout(() => setSent(null), 2400); return () => clearTimeout(t); }, [sent]);
   const c = MS_CMDS[sel];
   const send = () => {
     let how = "manual";
@@ -591,7 +596,7 @@ function msModel(d) {
   return { n, name: MS_MODEL[n] + (d.phase >= 5 ? "?" : "") };
 }
 function MsSecret({ d, x, y, close }) {
-  const [read, setRead] = useState(false);
+  const [read, setRead] = msState(false);
   const mdl = msModel(d), over = d.count >= 13, mat = !!d.material;
   const n = mat ? Math.max(1, d.count) : d.count; // 봉투 수(재료가 있으면 적어도 한 통)
   const nx = over ? [62, 41] : [61, 66], nc = over ? 3 : 0;
@@ -656,7 +661,7 @@ function MsLove({ d, x, y }) {
 }
 // 취재 중에 '연락하기'를 누르면 반신 대신 영상통화 화면이 뜬다. 끊기 = 대화 닫기, 나머지 단추는 켜짐·꺼짐 모양만 바뀐다
 function MsCall({ d, x, y, pc, close }) {
-  const [off, setOff] = useState({});
+  const [off, setOff] = msState({});
   const sw = pc ? 186 : 170, sh = pc ? 420 : 362, k = pc ? 1.75 : 1.55, gp = pc ? 14 : 10, x0 = pc ? 12 : 10, by = sh - 42;
   return <div role="group" aria-label="영상통화" className="spr cal" style={{ ...msAt(x, y, sw + 22, sh + 24), zIndex: 3 }}>
     <div className="scn" style={{ ...msAt(11, 9, sw, sh), backgroundImage: `url(${msU(d.night ? "d_skyn" : "d_skyd")})` }}>
@@ -677,9 +682,9 @@ function MsCall({ d, x, y, pc, close }) {
 function MsTalk({ d, W, H, pc, mid, away, close, mind }) {
   const has = [d.summary && "상황", d.line && "대사", d.memo && "속마음"].filter(Boolean);
   const tabs = has.length ? has : ["상황"];
-  const [st, setSt] = useState(0), [full, setFull] = useState(false), [dn, setDn] = useState(false);
+  const [st, setSt] = msState(0), [full, setFull] = msState(false), [dn, setDn] = msState(false);
   const last = tabs.length - 1, kind = tabs[st];
-  useEffect(() => { mind(tabs[st] === "속마음"); }, [st]);
+  msEffect(() => { mind(tabs[st] === "속마음"); }, [st]);
   const gt = (i) => { setSt(i); setFull(false); setDn(false); };
   const mindNow = kind === "속마음";
   const next = () => { if (!mindNow && !dn) { setFull(true); return; } if (st === last) return close(); gt(st + 1); };
@@ -739,7 +744,7 @@ function MsMini({ d, go, max }) {
   </button></div>;
 }
 function MsMochi({ x, y }) {
-  const [h, setH] = useState(0);
+  const [h, setH] = msState(0);
   return <button type="button" key={h} aria-label="마시멜로" className={"mch" + (h ? " jump" : "")} style={msAt(x, y, 56, 48)} onClick={() => setH(h + 1)}>
     <MsI n={h ? "mochi_happy" : "mochi_idle"} s={2} />{h ? <MsI n="hrt" s={2} c="fly" /> : null}
   </button>;
