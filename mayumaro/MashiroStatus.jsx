@@ -143,7 +143,7 @@ function MashiroStatus({ me = "{{user_avatar}}", ...p } = {}) {
           <>
             <i className={"dim" + (talk ? " tkd" : "")} onClick={talk ? undefined : close} style={{ ...msAt(5, 5, W - 10, H - 10), opacity: talk ? (md ? 0.5 : 0.3) : 0.28 }} />
             {bg || (talk && away) ? null : <MsHalf d={d} c="brth"
-              {...(talk ? (pc ? { x: -23, y: 29, k: 1.4 } : { x: 9 + mid, y: md ? 80 : 50, k: 1.25 }) : pc ? { x: 24, y: 129, k: 1 } : { x: -14 + mid, y: 16, k: 1 })} z={talk && pc ? 1 : 0} />}
+              {...(talk ? (pc ? { x: -23 + (MS_HT[d.expr] || 0), y: 29, k: 1.4 } : { x: 9 + mid, y: md ? 80 : 50, k: 1.25 }) : pc ? { x: 24, y: 129, k: 1 } : { x: -14 + mid, y: 16, k: 1 })} z={talk && pc ? 1 : 0} />}
           </>
         ) : null}
         <MsHudL d={d} c={tk || (act && !pc && !bg) ? "off" : ""} />
@@ -692,12 +692,12 @@ function MsLove({ d, x, y }) {
 // 취재 중에 '연락하기'를 누르면 반신 대신 영상통화 화면이 뜬다. 끊기 = 대화 닫기, 나머지 단추는 켜짐·꺼짐 모양만 바뀐다
 function MsCall({ d, x, y, pc, close }) {
   const [off, setOff] = msState({});
-  const sw = pc ? 186 : 170, sh = pc ? 420 : 362, k = pc ? 1.75 : 1.55, gp = pc ? 14 : 10, x0 = pc ? 12 : 10, by = sh - 42;
+  const sw = pc ? 186 : 170, sh = pc ? 420 : 362, k = pc ? 1.75 : 1.55, gp = pc ? 14 : 10, x0 = pc ? 12 : 10, by = sh - 42, hf = MS_HF[d.expr] || [0, 0];
   return <div role="group" aria-label="영상통화" className="spr cal" style={{ ...msAt(x, y, sw + 22, sh + 24), zIndex: 3 }}>
     <div className="scn" style={{ ...msAt(11, 9, sw, sh), backgroundImage: `url(${msU(d.night ? "d_skyn" : "d_skyd")})` }}>
       {!d.night && (d.cloudy || d.rain || d.snow) ? <i className="ovl" /> : null}
       {d.rain ? <i className="rainy" style={{ top: 60, opacity: 0.75 }} /> : d.snow ? <i className="snowy" style={{ top: 60 }} /> : null}
-      <img className="px brth" src={MS_IMG + MS_HALF[d.expr]} alt="마시로" draggable="false" style={msAt(pc ? -112 : -96, pc ? 62 : 58, 240 * k, 336 * k)} />
+      <img className="px brth" src={MS_IMG + MS_HALF[d.expr]} alt="마시로" draggable="false" style={msAt(Math.round((pc ? -112 : -96) + hf[0] * k), Math.round((pc ? 62 : 58) + hf[1] * k), 240 * k, 336 * k)} />
       <MsX x={12} y={2} w={34} h={17} c="l f11 ol" st={{ color: "#fff" }}>{d.hm}</MsX><MsI n="c_sig" x={sw - 38} y={6} />
       <MsX x={0} y={21} w={sw} h={18} c="ju ol" st={{ fontSize: 15 }}>마시로</MsX>
       <MsI n="c_st" x={sw / 2 - 30} y={41} /><MsI n="mi_cam" x={sw / 2 - 25} y={43} /><MsX x={sw / 2 - 9} y={41} w={36} h={14} c="l f9" st={{ color: "#fff" }}>취재 중</MsX>
@@ -793,8 +793,11 @@ function msCopy(text) {
 /* ───────── 설정 ───────── */
 
 const MS_IMG = "https://mayumaro.vercel.app/img/status/";
-// 반신 표정 그림. 표정 그림을 올리면 파일 이름만 바꾼다(지금은 기본 반신 한 장).
-const MS_HALF = { base: "half-base.webp", joy: "half-base.webp", smile: "half-base.webp", panic: "half-base.webp", cry: "half-base.webp", shy: "half-base.webp" };
+// 반신 표정 그림 6장. 모두 같은 크기(960×1344).
+const MS_HALF = { base: "half-base.webp", joy: "half-joy.webp", smile: "half-smile.webp", panic: "half-panic.webp", cry: "half-cry.webp", shy: "half-shy.webp" };
+// 포즈마다 팔이 닿는 데가 달라서 조금씩 옮긴다. MS_HT = PC 말 걸기에서 대사 첫 글자를 가리지 않게 왼쪽으로(px), MS_HF = 영상통화에서 얼굴이 같은 자리에 오게(그림 240칸 기준)
+const MS_HT = { joy: -6, smile: -10, cry: -18, shy: -8 };
+const MS_HF = { joy: [-19, 0], panic: [24, -2] };
 // 작은 얼굴(왼쪽 위·상태 창·접은 띠)도 같은 표정을 쓴다. 눈 뜬 얼굴만 깜빡인다.
 const MS_FACE = { base: "me_shy", joy: "me_joy", smile: "me_smile", panic: "me_panic", cry: "me_cry", shy: "me_blush" };
 const MS_BLINK = { base: 1, panic: 1, shy: 1 };
