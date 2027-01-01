@@ -7,7 +7,7 @@
 // ▸ 숨은 기능: 의자에 앉은 도트 마시로를 빠르게 5번 누르면 비밀 창(칭호·취재 봉투 서랍·TMI·이번 화 재료)이 열린다.
 // ▸ 새 값 6개(기능마다 로어북 문서 하나, 유저가 끄면 AI가 안 쓰고 칸이 사라진다). 등록할 때 기본값은 빈칸("")으로 둔다.
 //   title="지금 장면의 제목" / turn={42} (제목 옆 "제42화"의 숫자. 비우면 연재 화수) / promises="약속|done\n약속" (지킨 약속은 |done, 도장이 찍힌다)
-//   bgm="곡명|아티스트|한마디" / line="말 걸기의 대사"
+//   bgm="곡명|아티스트" / line="말 걸기의 대사"
 //   tmi="마시로가 {{user}} 모르게 한 일 한 줄"(30자 이내) / scene="직전 장면에서 둘 사이에 있었던 일 한 줄"(25자 이내, 서사 창 '최근의 둘')
 // ▸ me는 지금 페르소나의 프로필 사진(유니챗이 채운다). AI가 쓰는 값이 아니다. 사진이 없으면 실루엣이 보인다.
 // ▸ 숨은 값(phase, nextUpdate, rejected, addedItems)은 화면에 안 쓴다. phase는 비밀 창 칭호에만(취재 0회일 때의 이름, 5면 이름 뒤에 ?).
@@ -109,7 +109,7 @@ function MashiroStatus({ me = "{{user_avatar}}", ...p } = {}) {
   const deckY = pc && d.title ? H - 102 : H - 61;
   const mochiY = d.bgm ? deckY - 45 : d.title ? H - 88 : H - 57;
   const foot = pc ? 452 : 506;
-  const winH = { two: 302, cmd: 262, bgm: 160, promise: 151 + msPromH(d), secret: 228 };
+  const winH = { two: 302, cmd: 262, bgm: 118, promise: 151 + msPromH(d), secret: 228 };
   const wy = foot - (winH[on] || 0);
 
   return wrap(
@@ -543,13 +543,11 @@ function MsStatusWin({ d, x, y, close }) {
 }
 function MsBgm({ d, x, y, close }) {
   const lcd = (at, kids) => <div className="bx" style={at}><MsF b="lcd" k={4} />{kids}</div>;
-  return <MsWin c="m" t="작업 BGM" x={x} y={y} h={160} close={close}>
+  return <MsWin c="m" t="작업 BGM" x={x} y={y} h={118} close={close}>
     <div className="bx sd2" style={msAt(10, 17, 336, 54)}><MsF b="deck" lp={2} /><MsCas x={9} y={9} />
       {lcd(msAt(67, 7, 259, 38), <><MsTick t={d.bgm[0]} c="sg" st={{ ...msAt(10, 3, 239, 18), color: "#fff" }} /><MsTick t={d.bgm[1] || ""} c="f9" st={{ ...msAt(10, 21, 239, 12), color: "#7cc4b4" }} /></>)}
     </div>
     {lcd(msAt(10, 75, 336, 30), <MsVz />)}
-    <MsI n="mochi_hp" x={14} y={118} c="nod" />
-    <div className="bx" style={msAt(58, 115, 288, 32)}><MsF b="bs" k={8} /><MsI n="tl_w" x={-6} y={11} /><MsTick t={d.bgm[2] || "…"} c="f9" st={msAt(14, 1, 260, 30)} /></div>
   </MsWin>;
 }
 function MsStickers({ d, x, y, close }) {
@@ -796,7 +794,7 @@ const MS_IMG = "https://mayumaro.vercel.app/img/status/";
 // 반신 표정 그림 6장. 모두 같은 크기(960×1344).
 const MS_HALF = { base: "half-base.webp", joy: "half-joy.webp", smile: "half-smile.webp", panic: "half-panic.webp", cry: "half-cry.webp", shy: "half-shy.webp" };
 // 포즈마다 팔이 닿는 데가 달라서 조금씩 옮긴다. MS_HT = PC 말 걸기에서 대사 첫 글자를 가리지 않게 왼쪽으로(px), MS_HF = 영상통화에서 얼굴이 같은 자리에 오게(그림 240칸 기준)
-const MS_HT = { joy: -6, smile: -10, cry: -18, shy: -8 };
+const MS_HT = { joy: -6, smile: -10, cry: -18, shy: -24 };
 const MS_HF = { joy: [-19, 0], panic: [24, -2] };
 // 작은 얼굴(왼쪽 위·상태 창·접은 띠)도 같은 표정을 쓴다. 눈 뜬 얼굴만 깜빡인다.
 const MS_FACE = { base: "me_shy", joy: "me_joy", smile: "me_smile", panic: "me_panic", cry: "me_cry", shy: "me_blush" };
@@ -844,7 +842,7 @@ const MS_CMDS = [
 // 아래에 그림자를 붙이는 판
 const MS_SH = { dl: 1, rs: 1, ttl: 1, bub: 1, bar_p: 1, bar_m: 1, mini: 1 };
 // 테두리 상자 안쪽 바탕색
-const MS_FILL = { say: "#fff8dc", wp: "#fffaf3", wy: "#fffaf3", wm: "#fffaf3", ws: "#fffaf3", deck: "#8de8d0", lcd: "#27404f", bs: "#fff" };
+const MS_FILL = { say: "#fff8dc", wp: "#fffaf3", wy: "#fffaf3", wm: "#fffaf3", ws: "#fffaf3", deck: "#8de8d0", lcd: "#27404f" };
 // 그림: 이름 → [주소, 너비, 높이]. 작은 부품은 4배로 키운 WebP(무손실)가 그대로 들어 있다.
 const MS_ART = {
   room_w: [MS_IMG + "room-wide.webp", 397, 317],
@@ -954,7 +952,6 @@ const MS_ART = {
   mi_clock: ["data:image/webp;base64,UklGRl4AAABXRUJQVlA4TFIAAAAvK8AKEB8gJCCc0fy/54ZAgBDk/0AXgQBhxZj/C/MfgL+qAoZt20bSkl5SS7a9/4wOENH/CQA8c/mfOdthkpHEBnMTtzRG0eVu8EYa8EI68EwF", 11, 11],
   mini: ["data:image/webp;base64,UklGRhwBAABXRUJQVlA4TBABAAAvC8UVEE+gJAAQhMb/QczwSLQBJG6oaSQFulz3oBtHWEIBPYoiSWou+Xd0MqIAMgL4Mf8BAP9/oMETVGZ3YV3HJ6dUK8CqbbWCg4VrYSzUAhZqAQtYuBau3oHM4y9ZDY3o/wSYmenwtfY+JuFglVBGkI+3S3cyCUdrFfHkH5RmPlHOCbS4u6KdEki5KO0wYEYgZbqjzMyUdhfQ8Y3zACzuL5QdXpz8oO3IFXIikFll7rGIyp0kK5L0cg4ASLkoYWNXESvuJAmQpLeTAECqJGztpyhX3Fn64iwAkDIlbG4p2rXXpwGAhO3dAbOCHV4BMyGU8yC0N7afo1X6/co7mZl0+khmdzIzHb7W3sj+/f/HIg==", 323, 22],
   mochi_happy: ["data:image/webp;base64,UklGRq4AAABXRUJQVlA4TKIAAAAvb8AXECdAkG0z8enN5Bj3INK2GZrP+afnJ8w2GvoYR3AU957/APy/TcYERpFk1cHCWogFLLR/U+GbA1RuEf2fgHLphm9DM8Oat0CWcwNkK6dHtnNy5JOcGvksfwT56NPk/2CM0yOTJPRIGHsezq5NQiZvoNZaWwkJrVprvYPd/wctRmhxA4lmJjWTcyuF59OU7n9QCnwDyvA5vX2yLD2nWwU=", 28, 24],
-  mochi_hp: ["data:image/webp;base64,UklGRhoBAABXRUJQVlA4TA4BAAAvf8AaEE+gqJEU5jScfzcUA2ggGODVfKgJQAgyKSGwagLd9iqNJIVB0n9hsYqMZJDzHwD4vwHHek6Tg6RJZ5XLSMFVZLt1YwqmUAqmUAqlUAqlIAqmG0dHsvq4zV9E/xm5beNIuhiYPtv3CW1DQ9uGmrCTD/TcVCW+zJw8D4Vk50hF6jCLjk9ctMLvpy5NNArq8G076puqYD/1tBSUcU47QQW7qSaoopd4NTG0jEAF3MAaxuCZauAJVsEzVUb83qISnuec0SyUkm2qk/thHPx89PAf3HdfYBU8099P5r1lzvi+zXNZ8HvPb4f/RfIs6as9N5fh9P8yfjtRGCVyun4kwmFV2UoKSBZt68uE0AA=", 32, 27],
   mochi_idle: ["data:image/webp;base64,UklGRqwAAABXRUJQVlA4TJ8AAAAvb8AXECdAkG0z8enN5Bj3INK2GZrP+afnJ8w2GvoYR3AU957/APy/TcYERpFk1cHCWsACFtq/qTzI5wCVW0T/J6AduuXTUGZZeQrkcU6AvMrukdfZOfJJdo18lj+CfLSX/B+ssXvk9lu9s3tXEi6rJzDGGFVCQjXGGGfw9v9BxQoVJ5Aoc1OZ7Ftr9E/Tpv9Ba/ANaMv7dPXJ9ug+nSoA", 28, 24],
   ms: ["data:image/webp;base64,UklGRggBAABXRUJQVlA4TPsAAAAvP8VTECdApG0zZfPvYfz8bgQChDD/BT4sEGYbjW/GE7nvqcx/APaq6k7AoJEkKWcBC1jAwvn3xCtgckNF9J+N20aOeDnfB1RuMx7THslpPKZm9713RHI6d/rd914qd/rdey+ZOz1vzlse/6HfraSP8Z+g8R//u3v+4z/+d/f87+75j//4393zv7vnP/7jf3fP/+6e//iP/909/7t7/uM//nf3/O/u+Y//+N/d87+75z/+4393z//unv/4j//dPf+7e/7jP/539/zv7vmP//jf3fO/u+c//nf3Pu/u+d/d/wTiv3yOW5x1VDpHHtIWyeket03tLp/jVqziDQA=", 336, 84],
   mug: ["data:image/webp;base64,UklGRpoAAABXRUJQVlA4TI0AAAAvO8AOEAZGkWTVMYMq7MVS/PyzWTi8vTIE2TZAM5ncrK51gQCxolehG/1X5LZtIx3TvfuFZdnAclnWD9LjS3UtORBtHfIbqpmx2LcdXQG/TbXz36aulrptdaNL0LF9A1sBXkjvyZrxSnhi4wVkoOsU68fff362DADMpQFQN1nvhbz3ftZ3Xe53e9x/2QIA", 15, 15],
@@ -1048,14 +1045,12 @@ const MS_ART = {
   ths: ["data:image/webp;base64,UklGRs4AAABXRUJQVlA4TMIAAAAvY8AUEAa3kezWTTNKVYtKU8k/G8R7AIILNQIBIsj/gh4HCLJtVGY2kUHd8P134zaSI6lCJmvO3w8+aRvIKzo2aVyqs+vL+x17zbGxqs42WG59PHXHxqoaO1+6+Pjyji0nVvl2VLp47N6xacQqz+Kx5Me+MHm7vstfH3hlmLRoXpFYdpQ835jWZyxb0xxjlv5ZZZaxyqMZxqoa6jVW1VKPsaqHao1VvVRjrOon31g1h3Rj1SzSjFXzKDfeaf8/R0PaBw==", 25, 21],
   tkb: ["data:image/webp;base64,UklGRvYAAABXRUJQVlA4TOkAAAAvT8EpEDegkI0kaFFei6U648MiCzCZwjiCiDDeXoJsm6EM5AjzhziFQCDJd52BA6AxwFzW+d8ZQGgkyZHUFJJCUigKS+EoHH8O695NS33vIvo/AXVqW+v21OmzrfoKoFtrdfp0a69Onm4t1n///fvv339/HNH+eDp1iT5a6+nkJdoXTWYPNEl89+2mS93B5IHu8s56RbPMnXI6c1UA+pE0C90BVE1eFYAf8EiTxIUC1OncVfEBjzRJlKXW5bmr+hiaqLLUuj137+/hDqAaO3mJKkC1dvoAqrmTpwDV3rnjsBo8e9XiuXvdBQA=", 84, 42],
   tkt: ["data:image/webp;base64,UklGRvgAAABXRUJQVlA4TOsAAAAvl8EpEDegkI0kaFFe3HU5pcMiE7BYnwWRTl5OggCSUAKaZsxRphAIJPmuM3AAVAPMxlL3+R0gNZIkSUoKTsEpBIWl0BSWP4e+PqkqKfeYiP5PQN269PV6wujX0uu00WP5ddLosYU6ZfTYRv347+O/j/8+/vvNSvfA2wmT6PfyeztlEl07TeYMaJLY9PHSxk8wZUBPaVmfaJo+KbfzpQpA+9O0fQKomjJVALZ9pUli2wB1O2OqaPtKk0RpvB7PmKrONFGl8Xo9Y7r28gRQiz9lElWAWv5JA1AbOGUUoLZwxnBZmzhnahtnzEQHAA==", 102, 42],
-  tl_w: ["data:image/webp;base64,UklGRkYAAABXRUJQVlA4TDoAAAAvG8AIEBcgEEiS2R9xDYFAEtD+egsEklT2h3z+A/4VEGTbTHKSI/0NIvofANCTezmXzulBPVAPdNEI", 7, 9],
   tls: ["data:image/webp;base64,UklGRtQAAABXRUJQVlA4TMgAAAAvW8AXEAa2kSQ5SQaXWAiNkPXpq2LMQyBABPlf0OMAQbaNyswmMqgbvv+M3EZSlByzzPCDcbuAcErlxH97fOGTmNCz6YkJ/Y4de55M6NP2J7QTE/o0f2JCj7aVqp04YrdYYohs/Fn11kCVC7nJbvHnMX7Ezlf/ewcX6lNsnvzwJbls/nsVF2pT/Png2+k3Qt4zAhdyEktyUmxd/I0JuelZdnbUfXdeVRhr3JiZ8T/b+r/786DHvyz/fy0m1KbYP0QuNJiLqmyYGA==", 23, 24],
   tmi: ["data:image/webp;base64,UklGRnIAAABXRUJQVlA4TGYAAAAvV8JHEB8gECCU+T+RYUMgQAjz3+OAgISwz/8yx/wH4F9RQVEjSUqbXJNncvfgzTAR/Z8AwLuT5gJy605fRG4d6kvIrUtd/pP/5D/5T/6T/+Q/+U/++yLCe8RZQnjqTmcR4d3JGgI=", 150, 72],
   tmib: ["data:image/webp;base64,UklGRmoAAABXRUJQVlA4TF0AAAAvV8JHEBcgEEhiHXVKgUAS0P56C2ST8+W/eOY/4F+BoraRnJBcksF5714mov8TANidNBeQ1Z0uIqtDXUJWlxr/xX/xX/wX/8V/8V/8F/99EWGPyBLC/pBFhN3JGgIA", 150, 72],
   todo: ["data:image/webp;base64,UklGRv4AAABXRUJQVlA4TPIAAAAvr8JLECcgJCBc87+54JSatg2YkCp/EmWybgJJm8VepAU4zzf/AfhVyncGjtpIkqSiMBSKwlAY/pyu3Xc8QoqI/rNgJElQtSyej/3bfFqUzScX2D1RtusB/y+ahwf8XkQPH7iuG8cX6ADQ8p8ocN0pdABo+U8UuO4UOgC0/CcKXHcKHQBa/hMFrjuFDgAt/4kC151CB4CW/0SB606hA0DLf6LAdafQAaDlP1HgulPoANDynyhw3Sl0AGj5TxS47hQ6ALT8JwpcdwodAFr+EwWuO4UOAC3/iQLXnUIHgNayuH5new/4HgfKdmcsgOt/DlGBAQ==", 172, 76],
   ttl: ["data:image/webp;base64,UklGRm4BAABXRUJQVlA4TGEBAAAvn8ghEEegJpIU5v3LIqjAAUOZK2wQZNtUbP44R7iaRlKgs3/HYwMrGKCmRAbzHwD/n0poZzkyhza0BAe17baNKYSCKYRCKYhCKZSCcGdI6cr6OudF9N8JJEmKVGXa3T3TzOyTagu9hNgWEg+9u/cd1/25cJCVNplvwGzbBtzNmAf3ceEjcJzcz30JkJpbmQPvsEx7TpBE6BygDRlhlm/A7JO1dNzDLlfPrVRWDyIFoqnrN4YjTTKU19BXD+Ln1xEz4zTipKzndgmJfZ+Drb0qOn4jTGKU3NDg+zqgNFTWg0h3aK+KjoXY6znYQZKjlIbSehC/sY4YnZElhT23y3MosYqO2kiSKKUd9nkOdo4W12HnM6KksOd1qQ4NVtGRG0GSpXyG3noQv7GOGO+wp3OwNVdDB0mUE5mH18phZe3YD+YhP1Xqxn5QD62515LEOyxDHUm0Qz35XzrgDuVE/IcaaQA=", 552, 34],
   up7: ["data:image/webp;base64,UklGRi4AAABXRUJQVlA4TCEAAAAvG8ADEDWobduG+f9qb+nZrYj+T4DDAlx+D+H7KL2LdwEA", 7, 4],
-  v_bs: ["data:image/webp;base64,UklGRm4AAABXRUJQVlA4TGIAAAAvb8AbEB8gJCDM87/b4oZAIAlof70FAoQt/zMuzH8A/8QExm3bSHKTadJNavbO3K8FIvo/AbqSqJcjgkiEgRHJDItIZxOIivzkOM+bIJxlNCw7wx6XcDIaliADNDCJRL0cDg==", 28, 28],
   v_deck: ["data:image/webp;base64,UklGRrgAAABXRUJQVlA4TKsAAAAvn8ApEAa2kSQ5IQwCIH+fjPDxMF+rvarXC0EASSQLzDHeQIPsQyZgsRJ+wYXSQQER5l+N27aRNKr3B7ozyMsOK4Osb37l94dVp/olTXu3sNqpfolvTxtWd6pf/M0+1w+t++461S/hTZZUyYjk9p/tP9t/tv9M9DiVqdUzp5SkLMl+izrmACTd57iTSlz0nf2tfglMkIa1+iUiQepv9UtkgtTd6hb5/pWpbggA", 40, 42],
   v_frame: ["data:image/webp;base64,UklGRrgAAABXRUJQVlA4TKwAAAAvn8AnEC9AFmAyf6YF0R1MGkTaNtM4/3AaTk8mYLH+56IJQBTzH4D/y2SxSgVGkSRFagtrYS1gYSzgX8s9FxHNj4j+K2zbtlE6eET7ANSp4QN1+OXXFz4NfPPqD58BvvlUwmcG3zyq4bOCb3YhfHbgm6ZSVqWgzwDfbMoG33SdgOd/D7aAHc4Q3zTki28W5IpvOkRy3pGJzOKbGcGzE98cCJ5VbLvLd+vX928C", 40, 40],
   v_lcd: ["data:image/webp;base64,UklGRlQAAABXRUJQVlA4TEgAAAAvT8ATEB8gJCBTogEmEBIQuin+D/NATdsGLC6JfXX+A+DeJwlKGkmS2mSbHJMH96MHIvo/AWAZjpmyx0yj1175d4IpyzEscww=", 20, 20],
