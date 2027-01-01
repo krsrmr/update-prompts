@@ -126,7 +126,7 @@ function MashiroStatus({ me = "{{user_avatar}}", ...p } = {}) {
               <MsC n="bub" r={36} /><span>{d.bub[0].trim()}</span>{d.bub[1] ? <b>{d.bub[1].trim()}</b> : null}
             </div>
           )}
-          {away
+          {!(d.summary || d.line || d.memo) ? null : away
             ? <button type="button" className="tkb hit" style={msAt(hx - 51, pc ? hy - 45 : hy - 37, 102, 42)} onClick={() => go("talk")}>
               <MsI n="tkt" x={0} y={0} /><MsI n="tls" x={-8} y={-8} /><MsX x={13} y={4} w={80} c="ju ol">연락하기</MsX></button>
             : <button type="button" className="tkb hit" style={msAt(pc ? hx + 2 : hx + 16, pc ? hy - 44 : hy - 37, 84, 42)} onClick={() => go("talk")}>
